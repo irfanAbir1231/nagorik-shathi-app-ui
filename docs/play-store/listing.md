@@ -8,7 +8,7 @@ Copy into Play Console after checking every statement against the live app.
 |---|---|---|
 | App icon, 512×512 | `icon-512.png` | Ready |
 | Feature graphic, 1024×500 | `feature-graphic-1024x500.png` | Ready |
-| Phone screenshots, at least 2 (4 recommended) | — | Take from the release app: Home, Programmes, a programme page, Assistant |
+| Phone screenshots (1200x2400) | `screenshots/1-home.png` to `screenshots/5-sign-in.png` | Taken from the release app with the demo reviewer account; retake after data or design changes |
 
 ## Store listing: Bangla (bn-BD)
 
