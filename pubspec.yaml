@@ -70,6 +70,9 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  assets:
+    - assets/google/g_logo.png
+
   # Hind Siliguri (SIL Open Font License, see assets/fonts/hind_siliguri/OFL.txt).
   # Bundled rather than fetched so Bangla renders the same offline and on every phone.
   fonts:

@@ -163,10 +163,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               const SizedBox(height: 20),
               if (ref.watch(googleSignInEnabledProvider)) ...[
                 OutlinedButton.icon(
+                  // White, so the logo's own background does not show.
+                  style: OutlinedButton.styleFrom(backgroundColor: Colors.white, disabledBackgroundColor: Colors.white),
                   onPressed: _busy ? null : () => _google(l),
-                  icon: const ExcludeSemantics(
-                    child: Text('G', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-                  ),
+                  // Google's own artwork, cropped from its sign-in asset pack.
+                  icon: Image.asset('assets/google/g_logo.png', width: 20, height: 20, excludeFromSemantics: true),
                   label: Text(l.continueWithGoogle),
                 ),
                 const SizedBox(height: 6),
