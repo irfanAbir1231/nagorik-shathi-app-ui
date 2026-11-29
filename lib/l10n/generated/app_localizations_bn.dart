@@ -902,7 +902,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'সেবার জানালা আপনাকে সেই সরকারি কর্মসূচিগুলো খুঁজে দেয় যেগুলো আপনি পেতে পারেন, কোন কাগজপত্র লাগবে তা জানায় এবং আবেদনের অগ্রগতি মনে রাখতে সাহায্য করে।\n\nযোগ্যতার ফলাফল একটি নির্দেশনা, চূড়ান্ত সিদ্ধান্ত নয়। কর্মসূচি পরিচালনাকারী অফিসই চূড়ান্ত সিদ্ধান্ত নেয়, তাই আবেদনের আগে অবশ্যই তাদের সঙ্গে নিশ্চিত হয়ে নিন।';
+      'সেবার জানালা আপনাকে সেই সরকারি কর্মসূচিগুলো খুঁজে দেয় যেগুলো আপনি পেতে পারেন, কোন কাগজপত্র লাগবে তা জানায় এবং আবেদনের অগ্রগতি মনে রাখতে সাহায্য করে।\n\nযোগ্যতার ফলাফল একটি নির্দেশনা, চূড়ান্ত সিদ্ধান্ত নয়। কর্মসূচি পরিচালনাকারী অফিসই চূড়ান্ত সিদ্ধান্ত নেয়, তাই আবেদনের আগে অবশ্যই তাদের সঙ্গে নিশ্চিত হয়ে নিন।\n\nসেবার জানালা সরকারি অ্যাপ নয় এবং কোনো সরকারি সংস্থার প্রতিনিধিত্ব করে না। প্রতিটি কর্মসূচির তথ্য তার পাতায় দেওয়া সরকারি ওয়েবসাইট বা অফিস থেকে যাচাই করুন।';
 
   @override
   String get signOutConfirmTitle => 'সাইন আউট করবেন?';
@@ -927,4 +927,41 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get errGoogleSignIn =>
       'Google দিয়ে সাইন ইন করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get reportAnswer => 'এই উত্তর রিপোর্ট করুন';
+
+  @override
+  String get reportAnswerTitle => 'এই উত্তরে কী সমস্যা?';
+
+  @override
+  String get reportHarmful => 'আপত্তিকর বা ক্ষতিকর';
+
+  @override
+  String get reportWrong => 'ভুল তথ্য';
+
+  @override
+  String get reportOther => 'অন্য কিছু';
+
+  @override
+  String get reportSent => 'ধন্যবাদ। একজন মানুষ এই উত্তরটি যাচাই করবেন।';
+
+  @override
+  String get privacyPolicy => 'গোপনীয়তা নীতি';
+
+  @override
+  String get deleteAccount => 'অ্যাকাউন্ট মুছুন';
+
+  @override
+  String get deleteAccountTitle => 'অ্যাকাউন্ট মুছবেন?';
+
+  @override
+  String get deleteAccountBody =>
+      'আপনার অ্যাকাউন্ট, প্রোফাইল, কথোপকথন, সংরক্ষিত কর্মসূচি ও পরিকল্পনা স্থায়ীভাবে মুছে যাবে। আর ফেরানো যাবে না।';
+
+  @override
+  String get deleteAccountConfirm => 'স্থায়ীভাবে মুছুন';
+
+  @override
+  String get accountDeleted => 'আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে।';
 }

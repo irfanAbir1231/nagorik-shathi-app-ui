@@ -13,6 +13,7 @@ import '../../voice/application/voice_providers.dart';
 import '../../voice/presentation/voice_text.dart';
 import '../application/chat_controller.dart';
 import '../domain/chat.dart';
+import 'report_answer.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
   const ChatScreen({super.key});
@@ -579,6 +580,7 @@ class _MessageView extends StatelessWidget {
               Text(time, style: theme.textTheme.labelSmall),
               const Spacer(),
               _ReadAloudButton(message: message),
+              ReportAnswerButton(message: message),
               IconButton(
                 visualDensity: VisualDensity.compact,
                 tooltip: l.copy,

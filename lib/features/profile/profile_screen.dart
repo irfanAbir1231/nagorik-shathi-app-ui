@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/config.dart';
+import '../../core/i18n/error_text.dart';
+import '../../core/network/api_result.dart';
 import '../../core/ui/ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../auth/application/auth_controller.dart';
@@ -34,6 +37,54 @@ class ProfileScreen extends ConsumerWidget {
       ),
     );
     if (ok == true) await ref.read(authControllerProvider.notifier).logout();
+  }
+
+  Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final auth = ref.read(authControllerProvider.notifier);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        scrollable: true,
+        icon: const Icon(Icons.delete_forever_rounded, color: AppColors.danger),
+        title: Text(l.deleteAccountTitle),
+        content: Text(l.deleteAccountBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(l.cancel)),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.danger, minimumSize: const Size(0, 44)),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l.deleteAccountConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    final result = await auth.deleteAccount();
+    // On success the router leaves this screen; the message follows it.
+    messenger.showSnackBar(SnackBar(
+      content: Text(switch (result) {
+        Ok<void>() => l.accountDeleted,
+        Err<void>() => errorText(l, result),
+      }),
+    ));
+  }
+
+  Future<void> _openPrivacy(BuildContext context) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final language = Localizations.localeOf(context).languageCode;
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        Uri.parse('${AppConfig.apiBaseUrl}/$language/privacy'),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      opened = false;
+    }
+    if (!opened) messenger.showSnackBar(SnackBar(content: Text(l.couldNotOpen)));
   }
 
   Future<void> _callHelpline(BuildContext context) async {
@@ -201,6 +252,13 @@ class ProfileScreen extends ConsumerWidget {
                   onTap: () => _showAbout(context),
                 ),
                 const Divider(indent: 16, endIndent: 16),
+                _Row(
+                  icon: Icons.privacy_tip_outlined,
+                  title: l.privacyPolicy,
+                  trailing: const Icon(Icons.open_in_new_rounded),
+                  onTap: () => _openPrivacy(context),
+                ),
+                const Divider(indent: 16, endIndent: 16),
                 _Row(icon: Icons.shield_outlined, iconColor: AppColors.warning, title: l.pinSafety),
               ]),
             ),
@@ -215,6 +273,13 @@ class ProfileScreen extends ConsumerWidget {
               onPressed: () => _confirmSignOut(context, ref),
               icon: const Icon(Icons.logout_rounded),
               label: Text(l.signOut),
+            ),
+          ),
+          Center(
+            child: TextButton(
+              style: TextButton.styleFrom(foregroundColor: AppColors.danger),
+              onPressed: () => _confirmDelete(context, ref),
+              child: Text(l.deleteAccount),
             ),
           ),
           // Room for the docked Ask button.

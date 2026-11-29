@@ -98,6 +98,14 @@ class AuthRepository {
     });
   }
 
+  /// `DELETE /users/me` — permanently deletes the account and its data. The
+  /// local tokens are wiped only once the server confirms.
+  Future<ApiResult<void>> deleteAccount() async {
+    final result = await api.delete<void>('/users/me', body: {'confirm': 'DELETE'}, parse: (_) {});
+    if (result is Ok<void>) await tokens.clear();
+    return result;
+  }
+
   /// Revokes the session server-side (best effort), then wipes local tokens.
   Future<void> logout() async {
     final refresh = await tokens.readRefreshToken();

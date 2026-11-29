@@ -144,6 +144,17 @@ class AuthController extends AsyncNotifier<AuthUser?> {
 
   Future<void> logout() async {
     await ref.read(authRepositoryProvider).logout();
+    _leave();
+  }
+
+  /// On success the account no longer exists and the sign-in screen shows.
+  Future<ApiResult<void>> deleteAccount() async {
+    final result = await ref.read(authRepositoryProvider).deleteAccount();
+    if (result is Ok<void>) _leave();
+    return result;
+  }
+
+  void _leave() {
     // Best effort: signing out of the app must not depend on Google.
     unawaited(ref.read(googleAuthProvider).signOut().catchError((Object _) {}));
     _forget();
