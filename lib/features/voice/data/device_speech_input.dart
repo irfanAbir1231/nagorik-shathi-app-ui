@@ -2,14 +2,19 @@ import 'dart:async';
 
 import 'package:speech_to_text/speech_to_text.dart';
 
+import '../../../core/network/api_result.dart';
 import '../domain/speech_input.dart';
 
 /// Uses the phone's own speech recogniser (Google on most Android devices).
 ///
 /// Needs no server configuration, and reports partial text as the person
-/// speaks. The catch is language packs: a phone without a Bangla pack has no
-/// Bangla recogniser at all, which is reported as [VoiceFailureKind.localeUnavailable]
-/// rather than silently recognising Bangla speech as English.
+/// speaks.
+///
+/// The language is requested directly rather than checked against the plugin's
+/// `locales()` list first: from Android 13 that list holds only the downloaded
+/// offline packs, so it omits Bangla on phones whose recogniser handles Bangla
+/// online, and it never answers on phones without offline recognition. A phone
+/// that really cannot do the language says so when it is asked to listen.
 class DeviceSpeechInput implements SpeechInput {
   DeviceSpeechInput({SpeechToText? stt}) : _stt = stt ?? SpeechToText();
 
@@ -21,6 +26,8 @@ class DeviceSpeechInput implements SpeechInput {
   void Function()? _onAutoStop;
   bool _active = false;
 
+  static const _localeIds = {'bn': 'bn-BD', 'en': 'en-US'};
+
   @override
   String get name => 'device';
 
@@ -29,12 +36,12 @@ class DeviceSpeechInput implements SpeechInput {
     _ready = await _stt.initialize(
       onStatus: (status) {
         // 'done' also follows a manual stop; only an unprompted end is an auto-stop.
-        if ((status == 'done' || status == 'notListening') && _active) {
-          _active = false;
-          _onAutoStop?.call();
-        }
+        if (status == 'done' || status == 'notListening') _ended();
       },
-      onError: (e) => _error = e.errorMsg,
+      onError: (e) {
+        _error = e.errorMsg;
+        if (e.permanent) _ended();
+      },
     );
     if (!_ready) {
       // initialize() returns false both for a denied permission and for a
@@ -47,13 +54,12 @@ class DeviceSpeechInput implements SpeechInput {
     }
   }
 
-  /// Finds the installed recogniser locale for 'bn' / 'en' (ids look like `bn_BD` or `bn-BD`).
-  Future<String> _localeId(String language) async {
-    final locales = await _stt.locales();
-    for (final l in locales) {
-      if (l.localeId.toLowerCase().replaceAll('-', '_').startsWith('${language}_')) return l.localeId;
-    }
-    throw const VoiceFailure(VoiceFailureKind.localeUnavailable);
+  /// The recogniser stopped by itself: let the caller collect the outcome.
+  void _ended() {
+    if (!_active) return;
+    _active = false;
+    if (_error != null && !(_final?.isCompleted ?? true)) _final!.complete();
+    _onAutoStop?.call();
   }
 
   @override
@@ -63,7 +69,6 @@ class DeviceSpeechInput implements SpeechInput {
     required void Function() onAutoStop,
   }) async {
     await _init();
-    final localeId = await _localeId(locale);
     _text = '';
     _error = null;
     _final = Completer<void>();
@@ -77,7 +82,7 @@ class DeviceSpeechInput implements SpeechInput {
         if (r.finalResult && !(_final?.isCompleted ?? true)) _final!.complete();
       },
       listenOptions: SpeechListenOptions(
-        localeId: localeId,
+        localeId: _localeIds[locale] ?? locale,
         listenFor: const Duration(seconds: 30),
         pauseFor: const Duration(seconds: 4),
         partialResults: true,
@@ -94,11 +99,23 @@ class DeviceSpeechInput implements SpeechInput {
     // The final result lands just after stop(); do not wait forever for it.
     await _final?.future.timeout(const Duration(milliseconds: 1500), onTimeout: () {});
 
-    if (_error == 'error_permission') throw const VoiceFailure(VoiceFailureKind.permissionDenied);
     final text = _text.trim();
-    if (text.isEmpty) throw const VoiceFailure(VoiceFailureKind.noSpeech);
-    return text;
+    if (text.isNotEmpty) return text;
+    throw _failure(_error);
   }
+
+  static VoiceFailure _failure(String? error) => switch (error) {
+        'error_permission' => const VoiceFailure(VoiceFailureKind.permissionDenied),
+        'error_language_not_supported' ||
+        'error_language_unavailable' =>
+          const VoiceFailure(VoiceFailureKind.localeUnavailable),
+        'error_network' || 'error_network_timeout' => const VoiceFailure(
+            VoiceFailureKind.server,
+            err: Err<void>(ErrorCodes.network, 'Speech service unreachable'),
+          ),
+        null || 'error_no_match' || 'error_speech_timeout' => const VoiceFailure(VoiceFailureKind.noSpeech),
+        _ => const VoiceFailure(VoiceFailureKind.unavailable),
+      };
 
   @override
   Future<void> cancel() async {
