@@ -27,6 +27,10 @@ class AppConfig {
   /// delivered would leave a new user stuck on the code screen.
   static const otpFlows = bool.fromEnvironment('OTP_FLOWS');
 
+  /// Email sign-up and sign-in (the backend needs `FIREBASE_API_KEY`).
+  /// `--dart-define=EMAIL_AUTH=false` hides them.
+  static const emailAuth = bool.fromEnvironment('EMAIL_AUTH', defaultValue: true);
+
   /// The Google Cloud OAuth "Web application" client ID, the same value as the
   /// backend's `GOOGLE_CLIENT_ID`. "Continue with Google" shows only when set.
   static const googleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');

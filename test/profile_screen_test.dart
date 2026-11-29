@@ -27,7 +27,7 @@ class FakeAuth extends AuthController {
   var deleted = false;
 
   @override
-  Future<ApiResult<void>> deleteAccount() async {
+  Future<ApiResult<void>> deleteAccount({String? password}) async {
     deleted = true;
     return const Ok(null);
   }

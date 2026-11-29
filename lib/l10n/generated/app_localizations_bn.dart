@@ -989,4 +989,69 @@ class AppLocalizationsBn extends AppLocalizations {
     });
     return '$_temp0, $title।';
   }
+
+  @override
+  String get phoneOrEmailLabel => 'মোবাইল নম্বর বা ইমেইল';
+
+  @override
+  String get pinOrPasswordLabel => 'পিন বা পাসওয়ার্ড';
+
+  @override
+  String get signInEitherSubtitle =>
+      'মোবাইল নম্বর বা ইমেইল দিয়ে সাইন ইন করুন।';
+
+  @override
+  String get emailLabel => 'ইমেইল';
+
+  @override
+  String get passwordLabel => 'পাসওয়ার্ড';
+
+  @override
+  String get confirmPasswordLabel => 'পাসওয়ার্ড আবার লিখুন';
+
+  @override
+  String get emailRegisterSubtitle =>
+      'ঠিকানা নিশ্চিত করতে আমরা আপনাকে একটি লিংক ইমেইল করব।';
+
+  @override
+  String get checkEmailTitle => 'আপনার ইমেইল দেখুন';
+
+  @override
+  String get backToSignIn => 'সাইন ইনে ফিরে যান';
+
+  @override
+  String get forgotPassword => 'পাসওয়ার্ড ভুলে গেছেন?';
+
+  @override
+  String get errEmail => 'সঠিক ইমেইল ঠিকানা লিখুন।';
+
+  @override
+  String get errPassword => 'পাসওয়ার্ডে অন্তত ৬টি অক্ষর লাগবে।';
+
+  @override
+  String get passwordMismatch => 'দুটি পাসওয়ার্ড মিলছে না।';
+
+  @override
+  String get errEmailExists =>
+      'এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে। সাইন ইন করুন।';
+
+  @override
+  String get errEmailNotVerified =>
+      'আমাদের পাঠানো ইমেইলের লিংকটি খুলে তারপর সাইন ইন করুন। স্প্যাম ফোল্ডারও দেখুন।';
+
+  @override
+  String get errCredentials => 'ইমেইল বা পাসওয়ার্ড ভুল।';
+
+  @override
+  String get deletePasswordLabel => 'আপনার পাসওয়ার্ড';
+
+  @override
+  String checkEmailBody(String email) {
+    return '$email ঠিকানায় একটি লিংক পাঠানো হয়েছে। লিংকটি খুলে সাইন ইন করুন। স্প্যাম ফোল্ডারও দেখুন।';
+  }
+
+  @override
+  String resetEmailSent(String email) {
+    return '$email ঠিকানায় অ্যাকাউন্ট থাকলে পাসওয়ার্ড বদলের লিংক পাঠানো হচ্ছে।';
+  }
 }

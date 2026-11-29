@@ -30,6 +30,9 @@ final googleAuthProvider = Provider<GoogleAuth>((ref) {
 /// Whether this build offers "Continue with Google".
 final googleSignInEnabledProvider = Provider<bool>((ref) => AppConfig.googleServerClientId.isNotEmpty);
 
+/// Whether this build offers email sign-up and sign-in.
+final emailAuthEnabledProvider = Provider<bool>((ref) => AppConfig.emailAuth);
+
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return AuthRepository(api: ref.watch(apiClientProvider), tokens: ref.watch(tokenStoreProvider));
 });

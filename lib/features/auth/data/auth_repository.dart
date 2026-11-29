@@ -19,6 +19,31 @@ class AuthRepository {
   Future<ApiResult<AuthUser>> loginWithGoogle({required String idToken, required String language}) =>
       _signIn('/auth/google', {'idToken': idToken, 'language': language});
 
+  /// `POST /auth/email/login`. The account is created here on first use, once
+  /// the address has been confirmed.
+  Future<ApiResult<AuthUser>> loginWithEmail(
+          {required String email, required String password, required String language}) =>
+      _signIn('/auth/email/login', {'email': email.trim(), 'password': password, 'language': language});
+
+  /// `POST /auth/email/register` — creates the account and emails a confirmation
+  /// link. Nobody is signed in yet.
+  Future<ApiResult<void>> registerEmail(
+          {required String email, required String password, required String name, required String language}) =>
+      api.post<void>(
+        '/auth/email/register',
+        body: {'email': email.trim(), 'password': password, 'name': name.trim(), 'language': language},
+        authRetry: false,
+        parse: (_) {},
+      );
+
+  /// `POST /auth/email/reset` — emails a password reset link.
+  Future<ApiResult<void>> resetEmailPassword({required String email, required String language}) => api.post<void>(
+        '/auth/email/reset',
+        body: {'email': email.trim(), 'language': language},
+        authRetry: false,
+        parse: (_) {},
+      );
+
   /// `POST /auth/otp` — sends a one-time code by SMS.
   Future<ApiResult<OtpIssue>> requestOtp(String phone, OtpPurpose purpose) {
     return api.post<OtpIssue>(
@@ -100,8 +125,10 @@ class AuthRepository {
 
   /// `DELETE /users/me` — permanently deletes the account and its data. The
   /// local tokens are wiped only once the server confirms.
-  Future<ApiResult<void>> deleteAccount() async {
-    final result = await api.delete<void>('/users/me', body: {'confirm': 'DELETE'}, parse: (_) {});
+  /// An email account must give its [password] again.
+  Future<ApiResult<void>> deleteAccount({String? password}) async {
+    final result = await api.delete<void>('/users/me',
+        body: {'confirm': 'DELETE', 'password': ?password}, parse: (_) {});
     if (result is Ok<void>) await tokens.clear();
     return result;
   }

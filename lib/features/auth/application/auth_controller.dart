@@ -125,6 +125,19 @@ class AuthController extends AsyncNotifier<AuthUser?> {
     return _adopt(ref.read(authRepositoryProvider).loginWithGoogle(idToken: idToken, language: language));
   }
 
+  Future<ApiResult<AuthUser>> loginWithEmail(
+          {required String email, required String password, required String language}) =>
+      _adopt(ref.read(authRepositoryProvider).loginWithEmail(email: email, password: password, language: language));
+
+  Future<ApiResult<void>> registerEmail(
+          {required String email, required String password, required String name, required String language}) =>
+      ref
+          .read(authRepositoryProvider)
+          .registerEmail(email: email, password: password, name: name, language: language);
+
+  Future<ApiResult<void>> resetEmailPassword({required String email, required String language}) =>
+      ref.read(authRepositoryProvider).resetEmailPassword(email: email, language: language);
+
   Future<ApiResult<AuthUser>> register({
     required String phone,
     required String code,
@@ -148,8 +161,8 @@ class AuthController extends AsyncNotifier<AuthUser?> {
   }
 
   /// On success the account no longer exists and the sign-in screen shows.
-  Future<ApiResult<void>> deleteAccount() async {
-    final result = await ref.read(authRepositoryProvider).deleteAccount();
+  Future<ApiResult<void>> deleteAccount({String? password}) async {
+    final result = await ref.read(authRepositoryProvider).deleteAccount(password: password);
     if (result is Ok<void>) _leave();
     return result;
   }

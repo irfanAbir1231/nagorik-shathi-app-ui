@@ -7,6 +7,9 @@ String errorText(AppLocalizations l, Err<dynamic> e) {
   return switch (e.code) {
     ErrorCodes.network => l.errNetwork,
     ErrorCodes.googleSignIn => l.errGoogleSignIn,
+    ErrorCodes.emailExists => l.errEmailExists,
+    ErrorCodes.emailNotVerified => l.errEmailNotVerified,
+    ErrorCodes.credentialsInvalid => l.errCredentials,
     ErrorCodes.timeout => l.errTimeout,
     ErrorCodes.pinInvalid => l.errPinInvalid,
     ErrorCodes.accountLocked => l.errAccountLocked,

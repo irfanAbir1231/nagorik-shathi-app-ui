@@ -29,6 +29,12 @@ error appears, check the Android client's package name and SHA-1.
 
 SMS sign-up and code sign-in are hidden unless built with `--dart-define=OTP_FLOWS=true`.
 
+## Sign in with email
+
+New people can create an account with an email address and password. The backend keeps these in
+Firebase Authentication (enable the Email/Password provider) and needs `FIREBASE_API_KEY`, the
+project's Web API key. The app needs no Firebase setup. `--dart-define=EMAIL_AUTH=false` hides it.
+
 ## Release build
 
 Signing reads `android/key.properties` (git-ignored), which points at the Play upload keystore:

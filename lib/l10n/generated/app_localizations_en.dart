@@ -988,4 +988,69 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0, $title.';
   }
+
+  @override
+  String get phoneOrEmailLabel => 'Mobile number or email';
+
+  @override
+  String get pinOrPasswordLabel => 'PIN or password';
+
+  @override
+  String get signInEitherSubtitle =>
+      'Sign in with your mobile number or email.';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get confirmPasswordLabel => 'Password again';
+
+  @override
+  String get emailRegisterSubtitle =>
+      'We will email you a link to confirm your address.';
+
+  @override
+  String get checkEmailTitle => 'Check your email';
+
+  @override
+  String get backToSignIn => 'Back to sign in';
+
+  @override
+  String get forgotPassword => 'Forgot your password?';
+
+  @override
+  String get errEmail => 'Enter a valid email address.';
+
+  @override
+  String get errPassword => 'Your password needs at least 6 characters.';
+
+  @override
+  String get passwordMismatch => 'The two passwords do not match.';
+
+  @override
+  String get errEmailExists =>
+      'This email already has an account. Sign in instead.';
+
+  @override
+  String get errEmailNotVerified =>
+      'Open the link we emailed you, then sign in. Check the spam folder too.';
+
+  @override
+  String get errCredentials => 'Wrong email or password.';
+
+  @override
+  String get deletePasswordLabel => 'Your password';
+
+  @override
+  String checkEmailBody(String email) {
+    return 'We sent a link to $email. Open it, then sign in. Check the spam folder too.';
+  }
+
+  @override
+  String resetEmailSent(String email) {
+    return 'If $email has an account, a reset link is on its way.';
+  }
 }
