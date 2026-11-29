@@ -31,6 +31,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   @override
   void initState() {
     super.initState();
+    _speaking = ref.read(speakingProvider.notifier);
     _input.addListener(() => setState(() {})); // mic ↔ send follows the text
     _scroll.addListener(() {
       if (!_scroll.hasClients) return;
@@ -39,8 +40,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     });
   }
 
+  /// Kept so reading can be stopped when the screen closes.
+  late final SpeakingController _speaking;
+
   @override
   void dispose() {
+    // After this frame: providers may not change while widgets are being removed.
+    Future.microtask(_stopReading);
     _input.dispose();
     _scroll.dispose();
     super.dispose();
@@ -48,9 +54,25 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   String get _locale => Localizations.localeOf(context).languageCode;
 
+  void _stopReading() {
+    if (_speaking.isReading) _speaking.stop();
+  }
+
+  /// Reads a reply that has just arrived, so nobody has to find the button.
+  Future<void> _readAloud(ChatMessage reply) async {
+    final l = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context);
+    final language = locale.languageCode;
+    if (!await ref.read(canSpeakProvider(language).future)) return;
+    // Not over the person's own voice.
+    if (!mounted || ref.read(voiceControllerProvider).status != VoiceStatus.idle) return;
+    await _speaking.toggle(messageId: reply.id, text: spokenAnswer(l, locale, reply), language: language);
+  }
+
   void _send([String? preset]) {
     final text = preset ?? _input.text;
     if (text.trim().isEmpty) return;
+    _stopReading();
     ref.read(voiceControllerProvider.notifier).cancel();
     ref.read(chatControllerProvider.notifier).send(text, locale: _locale);
     _input.clear();
@@ -90,6 +112,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final l = AppLocalizations.of(context);
     final chat = ref.watch(chatControllerProvider);
     ref.listen(chatControllerProvider.select((s) => s.messages.length), (_, _) => _scrollToEnd());
+    ref.listen(chatControllerProvider, (previous, next) {
+      final reply = _newReply(previous, next);
+      if (reply != null) _readAloud(reply);
+      // Another conversation: what was being read is gone from the screen.
+      if (previous?.conversationId != null && previous!.conversationId != next.conversationId) _stopReading();
+    });
     final voice = ref.watch(voiceControllerProvider);
     ref.listen(voiceControllerProvider.select((s) => s.resultSeq), (_, _) {
       final text = ref.read(voiceControllerProvider).result;
@@ -197,6 +225,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       },
     );
   }
+}
+
+/// The answer to a message just sent, if [next] is the moment it arrived. Past
+/// conversations being opened are not news, so they are never read by themselves.
+ChatMessage? _newReply(ChatState? previous, ChatState next) {
+  if (previous == null || next.messages.length != previous.messages.length + 1) return null;
+  if (!previous.messages.any((m) => m.state == SendState.sending)) return null;
+  final last = next.messages.last;
+  return last.role == ChatRole.assistant ? last : null;
 }
 
 /* ---------------------------------------------------------------- pieces */
