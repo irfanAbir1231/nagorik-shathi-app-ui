@@ -29,6 +29,25 @@ error appears, check the Android client's package name and SHA-1.
 
 SMS sign-up and code sign-in are hidden unless built with `--dart-define=OTP_FLOWS=true`.
 
+## Release build
+
+Signing reads `android/key.properties` (git-ignored), which points at the Play upload keystore:
+
+```
+storeFile=C:/path/to/upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+Raise `version` in `pubspec.yaml` for every upload (the number after `+` must increase), then:
+
+```
+flutter build appbundle --release --dart-define=GOOGLE_SERVER_CLIENT_ID=<web client ID>
+```
+
+The bundle is written to `build/app/outputs/bundle/release/app-release.aab`.
+
 ## Test
 
 ```
