@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/auth/application/auth_controller.dart';
+import '../features/auth/data/google_auth.dart';
+import 'config.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/chat/data/chat_repository.dart';
 import '../features/plans/data/plan_repository.dart';
@@ -20,6 +22,13 @@ final apiClientProvider = Provider<ApiClient>((ref) {
     onSessionExpired: () => ref.read(authControllerProvider.notifier).sessionExpired(),
   );
 });
+
+final googleAuthProvider = Provider<GoogleAuth>((ref) {
+  return DeviceGoogleAuth(serverClientId: AppConfig.googleServerClientId);
+});
+
+/// Whether this build offers "Continue with Google".
+final googleSignInEnabledProvider = Provider<bool>((ref) => AppConfig.googleServerClientId.isNotEmpty);
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return AuthRepository(api: ref.watch(apiClientProvider), tokens: ref.watch(tokenStoreProvider));

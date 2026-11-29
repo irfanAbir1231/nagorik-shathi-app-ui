@@ -1681,6 +1681,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Information comes from official sources where available. Always confirm with the office before you apply.'**
   String get homeTrustNote;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @googleNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? This also creates your account.'**
+  String get googleNewHint;
+
+  /// No description provided for @errGoogleSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in did not work. Please try again.'**
+  String get errGoogleSignIn;
 }
 
 class _AppLocalizationsDelegate

@@ -917,4 +917,14 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get homeTrustNote =>
       'তথ্য যেখানে সম্ভব সরকারি উৎস থেকে নেওয়া। আবেদনের আগে অবশ্যই অফিসে নিশ্চিত হয়ে নিন।';
+
+  @override
+  String get continueWithGoogle => 'Google দিয়ে চালিয়ে যান';
+
+  @override
+  String get googleNewHint => 'নতুন? এতেই আপনার অ্যাকাউন্ট খুলে যাবে।';
+
+  @override
+  String get errGoogleSignIn =>
+      'Google দিয়ে সাইন ইন করা যায়নি। আবার চেষ্টা করুন।';
 }

@@ -57,6 +57,7 @@ class ErrorCodes {
   static const network = 'NETWORK';
   static const timeout = 'TIMEOUT';
   static const unknown = 'UNKNOWN';
+  static const googleSignIn = 'GOOGLE_SIGN_IN';
 }
 
 /// Thrown by providers that unwrap an [Err] so Riverpod's `AsyncError` carries

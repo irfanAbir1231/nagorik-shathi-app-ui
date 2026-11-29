@@ -22,8 +22,12 @@ class AppConfig {
   /// Debug builds always show the picker; release builds only when opted in.
   static const showDemoAccounts = kDebugMode || demoAccountsFlag;
 
-  /// `--dart-define=OTP_FLOWS=false` hides register / forgot-PIN / code sign-in.
-  /// Use it while the backend has no SMS provider: a code that can never be
+  /// `--dart-define=OTP_FLOWS=true` shows register and code sign-in. Off by
+  /// default: the backend has no SMS provider, and a code that can never be
   /// delivered would leave a new user stuck on the code screen.
-  static const otpFlows = bool.fromEnvironment('OTP_FLOWS', defaultValue: true);
+  static const otpFlows = bool.fromEnvironment('OTP_FLOWS');
+
+  /// The Google Cloud OAuth "Web application" client ID, the same value as the
+  /// backend's `GOOGLE_CLIENT_ID`. "Continue with Google" shows only when set.
+  static const googleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
 }

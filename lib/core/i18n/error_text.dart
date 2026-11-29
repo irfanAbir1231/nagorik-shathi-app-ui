@@ -6,6 +6,7 @@ import '../network/api_result.dart';
 String errorText(AppLocalizations l, Err<dynamic> e) {
   return switch (e.code) {
     ErrorCodes.network => l.errNetwork,
+    ErrorCodes.googleSignIn => l.errGoogleSignIn,
     ErrorCodes.timeout => l.errTimeout,
     ErrorCodes.pinInvalid => l.errPinInvalid,
     ErrorCodes.accountLocked => l.errAccountLocked,

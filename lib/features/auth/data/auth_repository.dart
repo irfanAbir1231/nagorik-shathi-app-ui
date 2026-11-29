@@ -14,6 +14,11 @@ class AuthRepository {
   Future<ApiResult<AuthUser>> login({required String phone, required String pin}) =>
       _signIn('/auth/login', {'phone': phone.trim(), 'pin': pin});
 
+  /// `POST /auth/google` — signs in with a Google ID token, creating the account
+  /// on first use. [language] is only used for a new account.
+  Future<ApiResult<AuthUser>> loginWithGoogle({required String idToken, required String language}) =>
+      _signIn('/auth/google', {'idToken': idToken, 'language': language});
+
   /// `POST /auth/otp` — sends a one-time code by SMS.
   Future<ApiResult<OtpIssue>> requestOtp(String phone, OtpPurpose purpose) {
     return api.post<OtpIssue>(

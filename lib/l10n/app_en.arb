@@ -440,5 +440,8 @@
   "signOutConfirmTitle": "Sign out?",
   "signOutConfirmBody": "You will need your mobile number and PIN to sign in again.",
   "cancel": "Cancel",
-  "homeTrustNote": "Information comes from official sources where available. Always confirm with the office before you apply."
+  "homeTrustNote": "Information comes from official sources where available. Always confirm with the office before you apply.",
+  "continueWithGoogle": "Continue with Google",
+  "googleNewHint": "New here? This also creates your account.",
+  "errGoogleSignIn": "Google sign-in did not work. Please try again."
 }

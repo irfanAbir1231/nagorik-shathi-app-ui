@@ -262,7 +262,8 @@ class _Identity extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.headlineSmall?.copyWith(color: Colors.white),
           ),
-          if (phone != null)
+          // An account created with Google has no phone number.
+          if (phone != null && phone!.isNotEmpty)
             Row(children: [
               Icon(Icons.phone_iphone_rounded, size: 16, color: muted),
               const SizedBox(width: 4),

@@ -920,4 +920,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeTrustNote =>
       'Information comes from official sources where available. Always confirm with the office before you apply.';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get googleNewHint => 'New here? This also creates your account.';
+
+  @override
+  String get errGoogleSignIn =>
+      'Google sign-in did not work. Please try again.';
 }
