@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
@@ -108,6 +110,15 @@ class ApiClient {
           receiveTimeout: receiveTimeout,
           authRetry: authRetry);
 
+  /// A POST answered with a file (audio) rather than the JSON envelope; a
+  /// failure still arrives as the envelope.
+  Future<ApiResult<Uint8List>> postForBytes(String path, {Object? body, Duration? receiveTimeout}) =>
+      _send('POST', path,
+          body: body,
+          receiveTimeout: receiveTimeout,
+          responseType: ResponseType.bytes,
+          parse: (d) => d as Uint8List);
+
   Future<ApiResult<T>> put<T>(String path, {Object? body, required T Function(dynamic data) parse}) =>
       _send('PUT', path, body: body, parse: parse);
 
@@ -126,6 +137,7 @@ class ApiClient {
     required T Function(dynamic data) parse,
     Duration? receiveTimeout,
     bool authRetry = true,
+    ResponseType? responseType,
   }) async {
     Future<ApiResult<T>> attempt() async {
       try {
@@ -139,10 +151,13 @@ class ApiClient {
           options: Options(
             method: method,
             receiveTimeout: receiveTimeout,
+            responseType: responseType,
             headers: token == null ? null : {'Authorization': 'Bearer $token'},
           ),
         );
-        return parseEnvelope(response, parse);
+        return responseType == ResponseType.bytes
+            ? _parseBytes(response, parse)
+            : parseEnvelope(response, parse);
       } on DioException catch (e) {
         return mapDioError<T>(e);
       } catch (e) {
@@ -169,6 +184,18 @@ class ApiClient {
   }
 
   /* ------------------------------------------------------------ envelope */
+
+  static ApiResult<T> _parseBytes<T>(Response<dynamic> response, T Function(dynamic) parse) {
+    final data = response.data;
+    final bytes = data is List<int> ? Uint8List.fromList(data) : null;
+    if (response.statusCode == 200 && bytes != null) return Ok(parse(bytes));
+    try {
+      response.data = jsonDecode(utf8.decode(bytes!));
+    } catch (_) {
+      // Not the envelope either: reported as an unexpected response.
+    }
+    return parseEnvelope(response, parse);
+  }
 
   static ApiResult<T> parseEnvelope<T>(Response<dynamic> response, T Function(dynamic) parse) {
     final body = response.data;

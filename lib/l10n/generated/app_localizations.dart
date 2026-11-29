@@ -1771,6 +1771,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account was deleted.'**
   String get accountDeleted;
+
+  /// No description provided for @readAloudFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read this aloud. Please try again.'**
+  String get readAloudFailed;
+
+  /// No description provided for @spokenProgrammeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, select, 1{I have got one programme for you. It is:} other{I have got {count} programmes for you. They are:}}'**
+  String spokenProgrammeCount(String count);
+
+  /// No description provided for @spokenProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'{position, select, 1{First} 2{Second} 3{Third} 4{Fourth} 5{Fifth} other{Next}}, {title}.'**
+  String spokenProgramme(String position, String title);
 }
 
 class _AppLocalizationsDelegate

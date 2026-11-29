@@ -964,4 +964,33 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get accountDeleted => 'আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে।';
+
+  @override
+  String get readAloudFailed => 'পড়ে শোনানো যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String spokenProgrammeCount(String count) {
+    String _temp0 = intl.Intl.selectLogic(count, {
+      '1': 'আমি আপনার জন্য একটি কর্মসূচি পেয়েছি। সেটি হলো:',
+      '2': 'আমি আপনার জন্য দুটি কর্মসূচি পেয়েছি। সেগুলো হলো:',
+      '3': 'আমি আপনার জন্য তিনটি কর্মসূচি পেয়েছি। সেগুলো হলো:',
+      '4': 'আমি আপনার জন্য চারটি কর্মসূচি পেয়েছি। সেগুলো হলো:',
+      '5': 'আমি আপনার জন্য পাঁচটি কর্মসূচি পেয়েছি। সেগুলো হলো:',
+      'other': 'আমি আপনার জন্য $countটি কর্মসূচি পেয়েছি। সেগুলো হলো:',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spokenProgramme(String position, String title) {
+    String _temp0 = intl.Intl.selectLogic(position, {
+      '1': 'প্রথমটি',
+      '2': 'দ্বিতীয়টি',
+      '3': 'তৃতীয়টি',
+      '4': 'চতুর্থটি',
+      '5': 'পঞ্চমটি',
+      'other': 'পরেরটি',
+    });
+    return '$_temp0, $title।';
+  }
 }

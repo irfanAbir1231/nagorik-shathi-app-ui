@@ -455,5 +455,10 @@
   "deleteAccountTitle": "Delete your account?",
   "deleteAccountBody": "Your account, profile, chats, saved programmes and plans will be permanently deleted. This cannot be undone.",
   "deleteAccountConfirm": "Delete permanently",
-  "accountDeleted": "Your account was deleted."
+  "accountDeleted": "Your account was deleted.",
+  "readAloudFailed": "Could not read this aloud. Please try again.",
+  "spokenProgrammeCount": "{count, select, 1{I have got one programme for you. It is:} other{I have got {count} programmes for you. They are:}}",
+  "@spokenProgrammeCount": {"placeholders": {"count": {"type": "String"}}},
+  "spokenProgramme": "{position, select, 1{First} 2{Second} 3{Third} 4{Fourth} 5{Fifth} other{Next}}, {title}.",
+  "@spokenProgramme": {"placeholders": {"position": {"type": "String"}, "title": {"type": "String"}}}
 }

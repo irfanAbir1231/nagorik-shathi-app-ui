@@ -4,6 +4,7 @@ import '../../../core/network/api_result.dart';
 import '../../../core/providers.dart';
 import '../data/device_speaker.dart';
 import '../data/device_speech_input.dart';
+import '../data/server_speaker.dart';
 import '../data/server_speech_input.dart';
 import '../data/voice_repository.dart';
 import '../domain/speech_input.dart';
@@ -19,7 +20,9 @@ final speechEngineProvider = FutureProvider<SpeechInput>((ref) async {
   return serverStt ? ServerSpeechInput(repo) : DeviceSpeechInput();
 });
 
-final speakerProvider = Provider<Speaker>((ref) => DeviceSpeaker());
+final speakerProvider = Provider<Speaker>(
+  (ref) => ServerSpeaker(ref.watch(voiceRepositoryProvider), DeviceSpeaker()),
+);
 
 /// Whether a proper voice exists for [language]; decides if the speaker button shows.
 final canSpeakProvider = FutureProvider.family<bool, String>((ref, language) {

@@ -24,6 +24,14 @@ class VoiceRepository {
     });
   }
 
+  /// `POST /voice/speak` — text in, MP3 out, in the server's voice.
+  Future<ApiResult<Uint8List>> speak(String text, {required String locale}) => api.postForBytes(
+        '/voice/speak',
+        body: {'text': text, 'locale': locale},
+        // Generating a long reading takes a while.
+        receiveTimeout: const Duration(seconds: 50),
+      );
+
   /// `POST /voice/transcribe` — one short clip in, text out. The server discards
   /// the audio after transcribing it.
   Future<ApiResult<String>> transcribe(Uint8List audio, {required String locale}) {

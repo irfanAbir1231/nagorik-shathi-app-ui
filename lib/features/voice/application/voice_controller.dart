@@ -65,6 +65,8 @@ class VoiceController extends Notifier<VoiceState> {
   Future<void> _begin(String language) async {
     state = state.copyWith(status: VoiceStatus.listening, partial: '', clearFailure: true);
     try {
+      // The microphone must not pick up the phone's own reading.
+      if (ref.read(speakingProvider) != null) await ref.read(speakingProvider.notifier).stop();
       _engine = await ref.read(speechEngineProvider.future);
       await _engine!.start(
         locale: language,
@@ -111,28 +113,42 @@ class VoiceController extends Notifier<VoiceState> {
 
 final voiceControllerProvider = NotifierProvider<VoiceController, VoiceState>(VoiceController.new);
 
-/// Which message is being read aloud, if any. One at a time.
-class SpeakingController extends Notifier<String?> {
-  @override
-  String? build() => null;
+/// Which message is being read aloud, and whether its audio is still on the way.
+typedef Speaking = ({String messageId, bool preparing});
 
-  Future<void> toggle({required String messageId, required String text, required String language}) async {
-    final speaker = ref.read(speakerProvider);
-    if (state == messageId) {
-      await speaker.stop();
-      state = null;
-      return;
+/// Reading aloud, one message at a time.
+class SpeakingController extends Notifier<Speaking?> {
+  @override
+  Speaking? build() => null;
+
+  /// Starts reading, or stops if this message is already being read. False if
+  /// it could not be read.
+  Future<bool> toggle({required String messageId, required String text, required String language}) async {
+    if (state?.messageId == messageId) {
+      await stop();
+      return true;
     }
-    state = messageId;
-    await speaker.speak(text, language, onDone: () {
-      if (state == messageId) state = null;
-    });
+    final speaker = ref.read(speakerProvider);
+    state = (messageId: messageId, preparing: true);
+    var finished = false;
+    try {
+      await speaker.speak(text, language, onDone: () {
+        finished = true;
+        if (state?.messageId == messageId) state = null;
+      });
+    } catch (_) {
+      if (state?.messageId != messageId) return true; // Given up on meanwhile.
+      state = null;
+      return false;
+    }
+    if (!finished && state?.messageId == messageId) state = (messageId: messageId, preparing: false);
+    return true;
   }
 
   Future<void> stop() async {
-    await ref.read(speakerProvider).stop();
     state = null;
+    await ref.read(speakerProvider).stop();
   }
 }
 
-final speakingProvider = NotifierProvider<SpeakingController, String?>(SpeakingController.new);
+final speakingProvider = NotifierProvider<SpeakingController, Speaking?>(SpeakingController.new);

@@ -967,4 +967,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountDeleted => 'Your account was deleted.';
+
+  @override
+  String get readAloudFailed => 'Could not read this aloud. Please try again.';
+
+  @override
+  String spokenProgrammeCount(String count) {
+    String _temp0 = intl.Intl.selectLogic(count, {
+      '1': 'I have got one programme for you. It is:',
+      'other': 'I have got $count programmes for you. They are:',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spokenProgramme(String position, String title) {
+    String _temp0 = intl.Intl.selectLogic(position, {
+      '1': 'First',
+      '2': 'Second',
+      '3': 'Third',
+      '4': 'Fourth',
+      '5': 'Fifth',
+      'other': 'Next',
+    });
+    return '$_temp0, $title.';
+  }
 }
