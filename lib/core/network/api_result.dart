@@ -58,6 +58,9 @@ class ErrorCodes {
   static const timeout = 'TIMEOUT';
   static const unknown = 'UNKNOWN';
   static const googleSignIn = 'GOOGLE_SIGN_IN';
+  static const emailExists = 'EMAIL_EXISTS';
+  static const emailNotVerified = 'EMAIL_NOT_VERIFIED';
+  static const credentialsInvalid = 'CREDENTIALS_INVALID';
 }
 
 /// Thrown by providers that unwrap an [Err] so Riverpod's `AsyncError` carries

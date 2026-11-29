@@ -43,13 +43,27 @@ class ProfileScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final auth = ref.read(authControllerProvider.notifier);
+    final needsPassword = ref.read(authControllerProvider).value?.signInMethod == 'email';
+    var password = '';
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         scrollable: true,
         icon: const Icon(Icons.delete_forever_rounded, color: AppColors.danger),
         title: Text(l.deleteAccountTitle),
-        content: Text(l.deleteAccountBody),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(l.deleteAccountBody),
+          if (needsPassword) ...[
+            const SizedBox(height: 14),
+            TextField(
+              obscureText: true,
+              autocorrect: false,
+              enableSuggestions: false,
+              onChanged: (v) => password = v,
+              decoration: InputDecoration(labelText: l.deletePasswordLabel),
+            ),
+          ],
+        ]),
         actions: [
           TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(l.cancel)),
           FilledButton(
@@ -61,7 +75,7 @@ class ProfileScreen extends ConsumerWidget {
       ),
     );
     if (ok != true) return;
-    final result = await auth.deleteAccount();
+    final result = await auth.deleteAccount(password: needsPassword ? password : null);
     // On success the router leaves this screen; the message follows it.
     messenger.showSnackBar(SnackBar(
       content: Text(switch (result) {

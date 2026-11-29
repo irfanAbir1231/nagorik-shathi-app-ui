@@ -1783,6 +1783,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{position, select, 1{First} 2{Second} 3{Third} 4{Fourth} 5{Fifth} other{Next}}, {title}.'**
   String spokenProgramme(String position, String title);
+
+  /// No description provided for @phoneOrEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number or email'**
+  String get phoneOrEmailLabel;
+
+  /// No description provided for @pinOrPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN or password'**
+  String get pinOrPasswordLabel;
+
+  /// No description provided for @signInEitherSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your mobile number or email.'**
+  String get signInEitherSubtitle;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password again'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @emailRegisterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We will email you a link to confirm your address.'**
+  String get emailRegisterSubtitle;
+
+  /// No description provided for @checkEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get checkEmailTitle;
+
+  /// No description provided for @backToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get backToSignIn;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get forgotPassword;
+
+  /// No description provided for @errEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get errEmail;
+
+  /// No description provided for @errPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password needs at least 6 characters.'**
+  String get errPassword;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords do not match.'**
+  String get passwordMismatch;
+
+  /// No description provided for @errEmailExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already has an account. Sign in instead.'**
+  String get errEmailExists;
+
+  /// No description provided for @errEmailNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the link we emailed you, then sign in. Check the spam folder too.'**
+  String get errEmailNotVerified;
+
+  /// No description provided for @errCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password.'**
+  String get errCredentials;
+
+  /// No description provided for @deletePasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password'**
+  String get deletePasswordLabel;
+
+  /// No description provided for @checkEmailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a link to {email}. Open it, then sign in. Check the spam folder too.'**
+  String checkEmailBody(String email);
+
+  /// No description provided for @resetEmailSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If {email} has an account, a reset link is on its way.'**
+  String resetEmailSent(String email);
 }
 
 class _AppLocalizationsDelegate

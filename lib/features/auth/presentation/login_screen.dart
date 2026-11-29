@@ -12,6 +12,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../application/auth_controller.dart';
 import '../domain/auth_user.dart';
 import '../domain/demo_accounts.dart';
+import '../domain/email.dart';
 import 'auth_widgets.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -34,6 +35,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   String? _error;
   String? _requestId;
 
+  /// Whether the first box holds an email address, which changes what the second takes.
+  bool _isEmail = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _phone.addListener(() {
+      final isEmail = ref.read(emailAuthEnabledProvider) && looksLikeEmail(_phone.text);
+      if (isEmail != _isEmail) setState(() => _isEmail = isEmail);
+    });
+  }
+
   @override
   void dispose() {
     _phone.dispose();
@@ -48,7 +61,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _busy = true;
       _error = null;
     });
-    final result = await ref.read(authControllerProvider.notifier).login(phone: _phone.text, pin: _pin.text);
+    final auth = ref.read(authControllerProvider.notifier);
+    final result = _isEmail
+        ? await auth.loginWithEmail(
+            email: _phone.text,
+            password: _pin.text,
+            language: Localizations.localeOf(context).languageCode,
+          )
+        : await auth.login(phone: _phone.text, pin: _pin.text);
     if (!mounted) return;
     // On success the router redirects; only failures stay on this screen.
     if (result is Err<AuthUser>) {
@@ -58,6 +78,39 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         _requestId = result.requestId;
       });
     }
+  }
+
+  /// Email accounts get a reset link; phone accounts enter a code.
+  Future<void> _forgot(AppLocalizations l) async {
+    if (!_isEmail) {
+      context.push('/forgot-pin');
+      return;
+    }
+    final email = _phone.text.trim();
+    if (!isValidEmail(email)) {
+      setState(() {
+        _error = l.errEmail;
+        _requestId = null;
+      });
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final result = await ref
+        .read(authControllerProvider.notifier)
+        .resetEmailPassword(email: email, language: Localizations.localeOf(context).languageCode);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      if (result is Err<void>) {
+        _error = errorText(l, result);
+        _requestId = result.requestId;
+      }
+    });
+    if (result is Ok<void>) messenger.showSnackBar(SnackBar(content: Text(l.resetEmailSent(email))));
   }
 
   Future<void> _google(AppLocalizations l) async {
@@ -100,14 +153,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                       _formCard(l, theme),
-                      if (AppConfig.otpFlows) ...[
+                      if (ref.watch(emailAuthEnabledProvider) || AppConfig.otpFlows) ...[
                         const SizedBox(height: 20),
                         Wrap(
                           alignment: WrapAlignment.center,
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             Text(l.newHere, style: theme.textTheme.bodyLarge),
-                            TextButton(onPressed: () => context.push('/register'), child: Text(l.createAccount)),
+                            TextButton(
+                              onPressed: () => context
+                                  .push(ref.read(emailAuthEnabledProvider) ? '/email-register' : '/register'),
+                              child: Text(l.createAccount),
+                            ),
                           ],
                         ),
                       ],
@@ -147,6 +204,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   Widget _formCard(AppLocalizations l, ThemeData theme) {
+    final emailEnabled = ref.watch(emailAuthEnabledProvider);
     return Card(
       elevation: 6,
       shadowColor: Colors.black.withValues(alpha: 0.12),
@@ -159,7 +217,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Text(l.welcomeBack, style: theme.textTheme.headlineSmall?.copyWith(color: AppColors.ink)),
               const SizedBox(height: 4),
-              Text(l.signInSubtitle, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              Text(emailEnabled ? l.signInEitherSubtitle : l.signInSubtitle, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
               const SizedBox(height: 20),
               if (ref.watch(googleSignInEnabledProvider)) ...[
                 OutlinedButton.icon(
@@ -178,29 +236,40 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ],
               TextFormField(
                 controller: _phone,
-                keyboardType: TextInputType.phone,
+                keyboardType: emailEnabled ? TextInputType.emailAddress : TextInputType.phone,
+                autocorrect: false,
                 textInputAction: TextInputAction.next,
-                autofillHints: const [AutofillHints.telephoneNumber],
+                autofillHints: [AutofillHints.telephoneNumber, if (emailEnabled) AutofillHints.email],
                 decoration: InputDecoration(
-                  labelText: l.phoneLabel,
-                  hintText: l.phoneHint,
-                  prefixIcon: const Icon(Icons.phone_iphone_rounded),
+                  labelText: emailEnabled ? l.phoneOrEmailLabel : l.phoneLabel,
+                  hintText: emailEnabled ? null : l.phoneHint,
+                  prefixIcon: Icon(_isEmail ? Icons.mail_outline_rounded : Icons.phone_iphone_rounded),
                 ),
-                validator: (v) => (v == null || v.trim().isEmpty) ? l.errRequired : null,
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? l.errRequired
+                    : (_isEmail && !isValidEmail(v) ? l.errEmail : null),
               ),
               const SizedBox(height: 14),
-              PinField(
+              SecretField(
+                // A new field when the kind changes, so the right keyboard opens.
+                key: ValueKey(_isEmail),
                 controller: _pin,
-                label: l.pinLabel,
+                label: _isEmail ? l.passwordLabel : (emailEnabled ? l.pinOrPasswordLabel : l.pinLabel),
+                digitsOnly: !_isEmail,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(l),
-                validator: (v) => (v == null || !RegExp(r'^\d{4,6}$').hasMatch(v)) ? l.errPin : null,
+                validator: (v) => _isEmail
+                    ? ((v == null || v.length < minPasswordLength) ? l.errPassword : null)
+                    : ((v == null || !RegExp(r'^\d{4,6}$').hasMatch(v)) ? l.errPin : null),
               ),
               // Also where an administrator-issued reset code is entered, so it
               // stays available without SMS.
               Align(
                 alignment: AlignmentDirectional.centerEnd,
-                child: TextButton(onPressed: () => context.push('/forgot-pin'), child: Text(l.forgotPin)),
+                child: TextButton(
+                  onPressed: _busy ? null : () => _forgot(l),
+                  child: Text(_isEmail ? l.forgotPassword : l.forgotPin),
+                ),
               ),
               if (_error != null) ...[
                 AuthErrorBox(message: _error!, requestId: _requestId),

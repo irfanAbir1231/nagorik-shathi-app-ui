@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/ui/theme.dart';
 import '../features/auth/application/auth_controller.dart';
+import '../features/auth/presentation/email_register_screen.dart';
 import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/otp_flow_screen.dart';
 import '../features/chat/presentation/chat_screen.dart';
@@ -26,9 +27,16 @@ abstract final class Routes {
   static const profile = '/profile';
   static const login = '/login';
   static const register = '/register';
+  static const emailRegister = '/email-register';
   static const forgotPin = '/forgot-pin';
   static const otpLogin = '/otp-login';
-  static const signedOutRoutes = {login, register, forgotPin, otpLogin};
+  static const signedOutRoutes = {
+    login,
+    register,
+    emailRegister,
+    forgotPin,
+    otpLogin,
+  };
   static String opportunity(String slug) => '/opportunity/$slug';
 }
 
@@ -110,6 +118,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.register,
         builder: (_, _) => const OtpFlowScreen(flow: OtpFlow.register),
+      ),
+      GoRoute(
+        path: Routes.emailRegister,
+        builder: (_, _) => const EmailRegisterScreen(),
       ),
       GoRoute(
         path: Routes.forgotPin,

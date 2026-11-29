@@ -90,7 +90,7 @@ Confirm against the AI and speech providers set on the live server.
 | Data type | Collected | Required | Purpose |
 |---|---|---|---|
 | Name | Yes | Yes | Account management, app functionality |
-| Email address | Yes (Google sign-in) | Optional | Account management |
+| Email address | Yes (email and Google sign-in; Google Firebase holds email accounts) | Optional | Account management |
 | Phone number | Yes (phone accounts) | Optional | Account management |
 | User IDs | Yes | Yes | Account management |
 | Address (district, upazila) | Yes | Optional | App functionality |

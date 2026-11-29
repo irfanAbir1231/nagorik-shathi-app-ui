@@ -20,6 +20,13 @@ class FakeAuth extends AuthController {
   Future<ApiResult<AuthUser>> login({required String phone, required String pin}) async => result;
 
   @override
+  Future<ApiResult<AuthUser>> loginWithEmail(
+      {required String email, required String password, required String language}) async {
+    emailUsed = email;
+    return result;
+  }
+
+  @override
   Future<ApiResult<AuthUser>?> signInWithGoogle({required String language}) async {
     googleLanguage = language;
     return result;
@@ -27,6 +34,7 @@ class FakeAuth extends AuthController {
 }
 
 String? googleLanguage;
+String? emailUsed;
 
 Widget host(ApiResult<AuthUser> result, Locale locale, {bool google = false}) => ProviderScope(
       overrides: [
@@ -70,6 +78,31 @@ void main() {
     await tester.pumpWidget(host(const Err('X', 'x'), const Locale('en')));
     final pin = tester.widget<TextField>(find.byType(TextField).at(1));
     expect(pin.obscureText, isTrue);
+  });
+
+  testWidgets('typing an email turns the second box into a password', (tester) async {
+    await tester.pumpWidget(host(const Err('CREDENTIALS_INVALID', 'x'), const Locale('en')));
+    await tester.enterText(find.byType(TextFormField).at(0), 'rahima@example.com');
+    await tester.pump();
+    expect(find.text('Password'), findsOneWidget);
+    expect(find.text('Forgot your password?'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField).at(1), 'abc');
+    await tester.tap(find.byType(FilledButton));
+    await tester.pump();
+    expect(find.text('Your password needs at least 6 characters.'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField).at(1), 'abc123xyz');
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    expect(emailUsed, 'rahima@example.com');
+    expect(find.text('Wrong email or password.'), findsOneWidget);
+  });
+
+  testWidgets('anyone can create an account from the sign-in screen', (tester) async {
+    await tester.pumpWidget(host(const Err('X', 'x'), const Locale('en')));
+    expect(find.text('Create an account'), findsOneWidget);
+    expect(find.text('Mobile number or email'), findsOneWidget);
   });
 
   testWidgets('the Google button is hidden in a build without a client ID', (tester) async {

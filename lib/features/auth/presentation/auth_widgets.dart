@@ -114,6 +114,62 @@ class _PinFieldState extends State<PinField> {
   }
 }
 
+/// A hidden field with a show/hide button, for a password, or for the sign-in
+/// box that takes either a PIN or a password.
+class SecretField extends StatefulWidget {
+  const SecretField({
+    super.key,
+    required this.controller,
+    required this.label,
+    required this.validator,
+    this.digitsOnly = false,
+    this.textInputAction,
+    this.onSubmitted,
+  });
+
+  final TextEditingController controller;
+  final String label;
+  final String? Function(String?) validator;
+
+  /// A PIN: number keyboard, at most six digits.
+  final bool digitsOnly;
+  final TextInputAction? textInputAction;
+  final ValueChanged<String>? onSubmitted;
+
+  @override
+  State<SecretField> createState() => _SecretFieldState();
+}
+
+class _SecretFieldState extends State<SecretField> {
+  var _visible = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return TextFormField(
+      controller: widget.controller,
+      obscureText: !_visible,
+      keyboardType: widget.digitsOnly ? TextInputType.number : TextInputType.visiblePassword,
+      inputFormatters:
+          widget.digitsOnly ? [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)] : null,
+      enableSuggestions: false,
+      autocorrect: false,
+      textInputAction: widget.textInputAction,
+      onFieldSubmitted: widget.onSubmitted,
+      decoration: InputDecoration(
+        labelText: widget.label,
+        prefixIcon: const Icon(Icons.lock_outline_rounded),
+        suffixIcon: IconButton(
+          tooltip: _visible ? l.hidePin : l.showPin,
+          icon: Icon(_visible ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+          onPressed: () => setState(() => _visible = !_visible),
+        ),
+      ),
+      validator: widget.validator,
+    );
+  }
+}
+
 /// A red box for a failed attempt, with the support reference when there is one.
 class AuthErrorBox extends StatelessWidget {
   const AuthErrorBox({super.key, required this.message, this.requestId});
