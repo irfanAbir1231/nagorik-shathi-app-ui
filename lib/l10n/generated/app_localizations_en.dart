@@ -76,9 +76,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aiSimulated => 'Smart matching';
-
-  @override
   String get aiLive => 'Live AI';
 
   @override
@@ -325,8 +322,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatThinking => 'Looking for programmes…';
 
   @override
-  String get chatSimulatedNote =>
-      'Ready-made reply. Fixed rules decide eligibility.';
+  String get chatMatchesFound => 'These are the matches I found for you.';
 
   @override
   String get chatNextStep => 'Next step';

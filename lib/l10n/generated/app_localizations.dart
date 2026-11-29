@@ -218,12 +218,6 @@ abstract class AppLocalizations {
   /// **'Reference: {id}'**
   String errReference(String id);
 
-  /// No description provided for @aiSimulated.
-  ///
-  /// In en, this message translates to:
-  /// **'Smart matching'**
-  String get aiSimulated;
-
   /// No description provided for @aiLive.
   ///
   /// In en, this message translates to:
@@ -680,11 +674,11 @@ abstract class AppLocalizations {
   /// **'Looking for programmes…'**
   String get chatThinking;
 
-  /// No description provided for @chatSimulatedNote.
+  /// No description provided for @chatMatchesFound.
   ///
   /// In en, this message translates to:
-  /// **'Ready-made reply. Fixed rules decide eligibility.'**
-  String get chatSimulatedNote;
+  /// **'These are the matches I found for you.'**
+  String get chatMatchesFound;
 
   /// No description provided for @chatNextStep.
   ///

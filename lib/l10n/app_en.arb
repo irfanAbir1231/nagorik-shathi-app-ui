@@ -34,7 +34,6 @@
       }
     }
   },
-  "aiSimulated": "Smart matching",
   "aiLive": "Live AI",
   "navHome": "Home",
   "navOpportunities": "Programmes",
@@ -167,7 +166,7 @@
   "chatNotSent": "Not sent. Tap to try again.",
   "chatSending": "Sending…",
   "chatThinking": "Looking for programmes…",
-  "chatSimulatedNote": "Ready-made reply. Fixed rules decide eligibility.",
+  "chatMatchesFound": "These are the matches I found for you.",
   "chatNextStep": "Next step",
   "chatViewProgramme": "View programme",
   "errAiUnavailable": "The assistant is busy or took too long. Your message was kept. Please try again.",

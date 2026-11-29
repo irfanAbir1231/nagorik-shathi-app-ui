@@ -76,9 +76,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get aiSimulated => 'স্মার্ট ম্যাচিং';
-
-  @override
   String get aiLive => 'লাইভ এআই';
 
   @override
@@ -326,8 +323,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chatThinking => 'কর্মসূচি খোঁজা হচ্ছে…';
 
   @override
-  String get chatSimulatedNote =>
-      'আগে থেকে তৈরি উত্তর। যোগ্যতা ঠিক হয় নির্দিষ্ট নিয়মে।';
+  String get chatMatchesFound => 'আপনার জন্য এই মিলগুলো পেয়েছি।';
 
   @override
   String get chatNextStep => 'পরবর্তী ধাপ';
