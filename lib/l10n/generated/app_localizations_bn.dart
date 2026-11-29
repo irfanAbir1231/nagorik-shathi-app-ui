@@ -323,12 +323,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chatThinking => 'কর্মসূচি খোঁজা হচ্ছে…';
 
   @override
-  String get chatMatchesFound => 'আপনার জন্য এই মিলগুলো পেয়েছি।';
-
-  @override
-  String get chatNextStep => 'পরবর্তী ধাপ';
-
-  @override
   String get chatViewProgramme => 'কর্মসূচি দেখুন';
 
   @override
@@ -1053,5 +1047,13 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String resetEmailSent(String email) {
     return '$email ঠিকানায় অ্যাকাউন্ট থাকলে পাসওয়ার্ড বদলের লিংক পাঠানো হচ্ছে।';
+  }
+
+  @override
+  String get chatFoundOne => 'আপনার জন্য ১টি সেবা পেয়েছি। সেটি হলো:';
+
+  @override
+  String chatFoundMany(String count) {
+    return 'আপনার জন্য $countটি সেবা পেয়েছি। সেগুলো হলো:';
   }
 }

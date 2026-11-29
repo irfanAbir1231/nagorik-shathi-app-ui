@@ -121,6 +121,9 @@ class SpeakingController extends Notifier<Speaking?> {
   @override
   Speaking? build() => null;
 
+  /// Whether something is being read, or about to be.
+  bool get isReading => ref.mounted && state != null;
+
   /// Starts reading, or stops if this message is already being read. False if
   /// it could not be read.
   Future<bool> toggle({required String messageId, required String text, required String language}) async {

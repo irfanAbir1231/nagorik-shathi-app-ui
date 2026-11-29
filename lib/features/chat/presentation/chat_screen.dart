@@ -31,6 +31,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   @override
   void initState() {
     super.initState();
+    _speaking = ref.read(speakingProvider.notifier);
     _input.addListener(() => setState(() {})); // mic ↔ send follows the text
     _scroll.addListener(() {
       if (!_scroll.hasClients) return;
@@ -39,8 +40,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     });
   }
 
+  /// Kept so reading can be stopped when the screen closes.
+  late final SpeakingController _speaking;
+
   @override
   void dispose() {
+    // After this frame: providers may not change while widgets are being removed.
+    Future.microtask(_stopReading);
     _input.dispose();
     _scroll.dispose();
     super.dispose();
@@ -48,9 +54,25 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
   String get _locale => Localizations.localeOf(context).languageCode;
 
+  void _stopReading() {
+    if (_speaking.isReading) _speaking.stop();
+  }
+
+  /// Reads a reply that has just arrived, so nobody has to find the button.
+  Future<void> _readAloud(ChatMessage reply) async {
+    final l = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context);
+    final language = locale.languageCode;
+    if (!await ref.read(canSpeakProvider(language).future)) return;
+    // Not over the person's own voice.
+    if (!mounted || ref.read(voiceControllerProvider).status != VoiceStatus.idle) return;
+    await _speaking.toggle(messageId: reply.id, text: spokenAnswer(l, locale, reply), language: language);
+  }
+
   void _send([String? preset]) {
     final text = preset ?? _input.text;
     if (text.trim().isEmpty) return;
+    _stopReading();
     ref.read(voiceControllerProvider.notifier).cancel();
     ref.read(chatControllerProvider.notifier).send(text, locale: _locale);
     _input.clear();
@@ -90,6 +112,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final l = AppLocalizations.of(context);
     final chat = ref.watch(chatControllerProvider);
     ref.listen(chatControllerProvider.select((s) => s.messages.length), (_, _) => _scrollToEnd());
+    ref.listen(chatControllerProvider, (previous, next) {
+      final reply = _newReply(previous, next);
+      if (reply != null) _readAloud(reply);
+      // Another conversation: what was being read is gone from the screen.
+      if (previous?.conversationId != null && previous!.conversationId != next.conversationId) _stopReading();
+    });
     final voice = ref.watch(voiceControllerProvider);
     ref.listen(voiceControllerProvider.select((s) => s.resultSeq), (_, _) {
       final text = ref.read(voiceControllerProvider).result;
@@ -197,6 +225,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       },
     );
   }
+}
+
+/// The answer to a message just sent, if [next] is the moment it arrived. Past
+/// conversations being opened are not news, so they are never read by themselves.
+ChatMessage? _newReply(ChatState? previous, ChatState next) {
+  if (previous == null || next.messages.length != previous.messages.length + 1) return null;
+  if (!previous.messages.any((m) => m.state == SendState.sending)) return null;
+  final last = next.messages.last;
+  return last.role == ChatRole.assistant ? last : null;
 }
 
 /* ---------------------------------------------------------------- pieces */
@@ -573,15 +610,10 @@ class _MessageView extends StatelessWidget {
                   bottomRight: Radius.circular(18),
                 ),
               ),
-              child: SelectableText(message.text, style: theme.textTheme.bodyLarge?.copyWith(color: AppColors.ink)),
+              child: message.opportunities.isEmpty
+                  ? SelectableText(message.plainText, style: theme.textTheme.bodyLarge?.copyWith(color: AppColors.ink))
+                  : _FoundProgrammes(message: message),
             ),
-            if (message.opportunities.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: Text(l.chatMatchesFound, style: theme.textTheme.titleSmall),
-              ),
-            for (final o in message.opportunities)
-              Padding(padding: const EdgeInsets.only(top: 8), child: _ProgrammeCard(item: o)),
             Row(children: [
               Text(time, style: theme.textTheme.labelSmall),
               const Spacer(),
@@ -592,7 +624,7 @@ class _MessageView extends StatelessWidget {
                 tooltip: l.copy,
                 icon: const Icon(Icons.copy_rounded, size: 18),
                 onPressed: () {
-                  Clipboard.setData(ClipboardData(text: message.text));
+                  Clipboard.setData(ClipboardData(text: _shownText(l, locale, message)));
                   ScaffoldMessenger.of(context)
                     ..hideCurrentSnackBar()
                     ..showSnackBar(SnackBar(content: Text(l.copied), duration: const Duration(seconds: 2)));
@@ -716,75 +748,65 @@ class _ThinkingBubbleState extends State<_ThinkingBubble> with SingleTickerProvi
   }
 }
 
-class _ProgrammeCard extends StatelessWidget {
-  const _ProgrammeCard({required this.item});
-  final ChatOpportunity item;
+/// "I found N services for you", then only their names. Each opens its page,
+/// where the amount, eligibility and how far it has been checked are shown.
+class _FoundProgrammes extends StatelessWidget {
+  const _FoundProgrammes({required this.message});
+  final ChatMessage message;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
     final theme = Theme.of(context);
-    final money = benefitText(l, locale, item.benefitAmount, item.benefitPeriod);
-    final style = outcomeStyle(theme.colorScheme, item.outcome);
-    void open() => context.push('/opportunity/${item.slug}');
-
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: open,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 14, 14, 4),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(
-              item.title.of(locale),
-              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.ink),
-            ),
-            if (item.organisation != null)
-              Text(
-                item.organisation!.of(locale),
-                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-              ),
-            const SizedBox(height: 10),
-            Wrap(spacing: 8, runSpacing: 6, children: [
-              if (money != null) Pill(label: money, color: AppColors.primary, icon: Icons.payments_rounded),
-              Pill(label: outcomeLabel(l, item.outcome), color: style.color, icon: style.icon),
-              if (item.isUnverified)
-                Pill(label: verificationLabel(l, 'unverified_sample'), color: AppColors.warning, icon: Icons.info_outline),
-            ]),
-            if (item.nextStep != null) ...[
-              const SizedBox(height: 10),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: AppColors.sun.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(AppRadius.sm),
+    final body = theme.textTheme.bodyLarge?.copyWith(color: AppColors.ink);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (message.kind == 'clarification') ...[
+        SelectableText(message.plainText, style: body),
+        const SizedBox(height: 12),
+      ],
+      Text(_foundLine(l, locale, message.opportunities.length), style: body),
+      const SizedBox(height: 4),
+      for (final (i, o) in message.opportunities.indexed)
+        InkWell(
+          onTap: () => context.push('/opportunity/${o.slug}'),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+          child: ConstrainedBox(
+            // Large enough to tap comfortably.
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(children: [
+                Text('${_number(locale, i + 1)}.', style: body),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    o.title.of(locale),
+                    style: body?.copyWith(color: AppColors.primary, fontWeight: FontWeight.w700),
+                  ),
                 ),
-                child: Text.rich(
-                  TextSpan(children: [
-                    TextSpan(text: '${l.chatNextStep}: ', style: const TextStyle(fontWeight: FontWeight.w700)),
-                    TextSpan(text: item.nextStep!.of(locale)),
-                  ]),
-                  style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.ink),
-                ),
-              ),
-            ],
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton.icon(
-                onPressed: open,
-                iconAlignment: IconAlignment.end,
-                icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                label: Text(l.openProgramme),
-              ),
+                const Icon(Icons.chevron_right_rounded, color: AppColors.primary),
+              ]),
             ),
-          ]),
+          ),
         ),
-      ),
-    );
+    ]);
   }
 }
+
+String _number(Locale locale, int n) => NumberFormat.decimalPattern(locale.languageCode).format(n);
+
+String _foundLine(AppLocalizations l, Locale locale, int count) =>
+    count == 1 ? l.chatFoundOne : l.chatFoundMany(_number(locale, count));
+
+/// What the bubble says, as text, for copying.
+String _shownText(AppLocalizations l, Locale locale, ChatMessage message) => message.opportunities.isEmpty
+    ? message.plainText
+    : [
+        if (message.kind == 'clarification') message.plainText,
+        _foundLine(l, locale, message.opportunities.length),
+        for (final (i, o) in message.opportunities.indexed) '${_number(locale, i + 1)}. ${o.title.of(locale)}',
+      ].join('\n');
 
 /* ----------------------------------------------------------------- history */
 

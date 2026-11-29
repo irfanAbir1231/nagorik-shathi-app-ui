@@ -11,6 +11,7 @@ import 'package:shebar_janala_app/features/chat/domain/chat.dart';
 import 'package:shebar_janala_app/features/chat/presentation/chat_screen.dart';
 import 'package:shebar_janala_app/features/opportunities/domain/opportunity.dart';
 import 'package:shebar_janala_app/features/voice/application/voice_providers.dart';
+import 'package:shebar_janala_app/features/voice/data/device_speaker.dart';
 import 'package:shebar_janala_app/l10n/generated/app_localizations.dart';
 
 /// Holds a fixed conversation and records what is sent.
@@ -24,6 +25,32 @@ class FakeChat extends ChatController {
 
   @override
   Future<void> send(String text, {String? locale}) async => sent.add(text);
+
+  /// The two steps of a real turn: the message goes out, then the reply lands.
+  void turn(ChatMessage reply) {
+    final mine = ChatMessage(id: 'q', role: ChatRole.user, text: 'q', createdAt: now, state: SendState.sending);
+    state = state.copyWith(messages: [...state.messages, mine], sending: true);
+    state = state.copyWith(
+      messages: [...state.messages.take(state.messages.length - 1), mine.copyWith(state: SendState.sent), reply],
+      sending: false,
+    );
+  }
+
+  void load(ChatState other) => state = other;
+}
+
+class FakeSpeaker implements Speaker {
+  final spoken = <String>[];
+  var stops = 0;
+
+  @override
+  Future<bool> canSpeak(String language) async => true;
+
+  @override
+  Future<void> speak(String text, String language, {required void Function() onDone}) async => spoken.add(text);
+
+  @override
+  Future<void> stop() async => stops++;
 }
 
 class FakeReports implements ChatRepository {
@@ -64,11 +91,13 @@ final conversation = ChatState(conversationId: 'c1', messages: [
   ChatMessage(id: 'local-1', role: ChatRole.user, text: 'And for my son?', createdAt: now, state: SendState.failed),
 ]);
 
-Widget host(FakeChat chat, {Locale locale = const Locale('en'), FakeReports? reports}) => ProviderScope(
+Widget host(FakeChat chat, {Locale locale = const Locale('en'), FakeReports? reports, FakeSpeaker? speaker}) =>
+    ProviderScope(
       overrides: [
         if (reports != null) chatRepositoryProvider.overrideWithValue(reports),
         chatControllerProvider.overrideWith(() => chat),
-        canSpeakProvider.overrideWith((ref, language) async => false),
+        canSpeakProvider.overrideWith((ref, language) async => speaker != null),
+        if (speaker != null) speakerProvider.overrideWithValue(speaker),
       ],
       child: MaterialApp(
         theme: AppTheme.light(),
@@ -131,20 +160,56 @@ void main() {
     expect(find.text('Thank you. A person will review this answer.'), findsOneWidget);
   });
 
-  testWidgets('a conversation shows the day, engine, programme card and a failed message', (tester) async {
+  testWidgets('an answer with programmes shows only how many and their names', (tester) async {
     await tester.pumpWidget(host(FakeChat(conversation)));
     await tester.pumpAndSettle();
 
     expect(find.text('Today'), findsOneWidget);
-    expect(find.text('These are the matches I found for you.'), findsOneWidget);
-    expect(find.textContaining('Simulated'), findsNothing);
+    expect(find.text('I found 1 service for you. It is:'), findsOneWidget);
     expect(find.text('Seed support'), findsOneWidget);
-    expect(find.text('৳2,000 one-time'), findsOneWidget);
-    expect(find.text('You may qualify'), findsOneWidget);
-    expect(find.text('Sample data, not yet verified'), findsOneWidget);
-    expect(find.textContaining('Visit the agriculture office'), findsOneWidget);
+    // None of the details: they are on the programme's own page.
+    expect(find.textContaining('Here is a programme'), findsNothing);
+    expect(find.textContaining('2,000'), findsNothing);
+    expect(find.textContaining('Visit the agriculture office'), findsNothing);
     expect(find.text('Not sent. Tap to try again.'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a new reply is read aloud by itself', (tester) async {
+    final chat = FakeChat(const ChatState());
+    final speaker = FakeSpeaker();
+    await tester.pumpWidget(host(chat, speaker: speaker));
+    await tester.pumpAndSettle();
+
+    chat.turn(ChatMessage(id: 'r', role: ChatRole.assistant, text: 'Here is **help**.', createdAt: now));
+    await tester.pumpAndSettle();
+
+    expect(speaker.spoken, ['Here is help.']);
+    expect(find.byTooltip('Stop reading'), findsOneWidget);
+  });
+
+  testWidgets('opening an earlier conversation reads nothing', (tester) async {
+    final chat = FakeChat(const ChatState());
+    final speaker = FakeSpeaker();
+    await tester.pumpWidget(host(chat, speaker: speaker));
+    await tester.pumpAndSettle();
+
+    chat.load(const ChatState(conversationId: 'old', sending: true));
+    await tester.pump();
+    chat.load(conversation);
+    await tester.pumpAndSettle();
+
+    expect(speaker.spoken, isEmpty);
+  });
+
+  testWidgets('asterisks are never shown', (tester) async {
+    final chat = ChatState(conversationId: 'c', messages: [
+      ChatMessage(id: 'a', role: ChatRole.assistant, text: 'See **Old Age Allowance** today.', createdAt: now),
+    ]);
+    await tester.pumpWidget(host(FakeChat(chat)));
+    await tester.pumpAndSettle();
+    expect(find.text('See Old Age Allowance today.'), findsOneWidget);
+    expect(find.textContaining('**'), findsNothing);
   });
 
   testWidgets('a small phone with large Bangla text does not overflow', (tester) async {

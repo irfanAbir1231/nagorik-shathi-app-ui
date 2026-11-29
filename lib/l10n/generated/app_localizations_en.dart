@@ -322,12 +322,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatThinking => 'Looking for programmes…';
 
   @override
-  String get chatMatchesFound => 'These are the matches I found for you.';
-
-  @override
-  String get chatNextStep => 'Next step';
-
-  @override
   String get chatViewProgramme => 'View programme';
 
   @override
@@ -1052,5 +1046,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String resetEmailSent(String email) {
     return 'If $email has an account, a reset link is on its way.';
+  }
+
+  @override
+  String get chatFoundOne => 'I found 1 service for you. It is:';
+
+  @override
+  String chatFoundMany(String count) {
+    return 'I found $count services for you. They are:';
   }
 }
