@@ -74,6 +74,10 @@ class ChatMessage {
 
   bool get isSimulated => engine == 'simulated';
 
+  /// The answer as shown: without the `**` the server uses for bold, which a
+  /// plain text bubble would print as asterisks.
+  String get plainText => text.replaceAll('**', '');
+
   ChatMessage copyWith({SendState? state}) => ChatMessage(
         id: id,
         role: role,

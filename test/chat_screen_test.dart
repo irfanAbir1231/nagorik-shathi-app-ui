@@ -131,20 +131,29 @@ void main() {
     expect(find.text('Thank you. A person will review this answer.'), findsOneWidget);
   });
 
-  testWidgets('a conversation shows the day, engine, programme card and a failed message', (tester) async {
+  testWidgets('an answer with programmes shows only how many and their names', (tester) async {
     await tester.pumpWidget(host(FakeChat(conversation)));
     await tester.pumpAndSettle();
 
     expect(find.text('Today'), findsOneWidget);
-    expect(find.text('These are the matches I found for you.'), findsOneWidget);
-    expect(find.textContaining('Simulated'), findsNothing);
+    expect(find.text('I found 1 service for you. It is:'), findsOneWidget);
     expect(find.text('Seed support'), findsOneWidget);
-    expect(find.text('৳2,000 one-time'), findsOneWidget);
-    expect(find.text('You may qualify'), findsOneWidget);
-    expect(find.text('Sample data, not yet verified'), findsOneWidget);
-    expect(find.textContaining('Visit the agriculture office'), findsOneWidget);
+    // None of the details: they are on the programme's own page.
+    expect(find.textContaining('Here is a programme'), findsNothing);
+    expect(find.textContaining('2,000'), findsNothing);
+    expect(find.textContaining('Visit the agriculture office'), findsNothing);
     expect(find.text('Not sent. Tap to try again.'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('asterisks are never shown', (tester) async {
+    final chat = ChatState(conversationId: 'c', messages: [
+      ChatMessage(id: 'a', role: ChatRole.assistant, text: 'See **Old Age Allowance** today.', createdAt: now),
+    ]);
+    await tester.pumpWidget(host(FakeChat(chat)));
+    await tester.pumpAndSettle();
+    expect(find.text('See Old Age Allowance today.'), findsOneWidget);
+    expect(find.textContaining('**'), findsNothing);
   });
 
   testWidgets('a small phone with large Bangla text does not overflow', (tester) async {

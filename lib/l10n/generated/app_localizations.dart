@@ -674,18 +674,6 @@ abstract class AppLocalizations {
   /// **'Looking for programmes…'**
   String get chatThinking;
 
-  /// No description provided for @chatMatchesFound.
-  ///
-  /// In en, this message translates to:
-  /// **'These are the matches I found for you.'**
-  String get chatMatchesFound;
-
-  /// No description provided for @chatNextStep.
-  ///
-  /// In en, this message translates to:
-  /// **'Next step'**
-  String get chatNextStep;
-
   /// No description provided for @chatViewProgramme.
   ///
   /// In en, this message translates to:
@@ -1897,6 +1885,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If {email} has an account, a reset link is on its way.'**
   String resetEmailSent(String email);
+
+  /// No description provided for @chatFoundOne.
+  ///
+  /// In en, this message translates to:
+  /// **'I found 1 service for you. It is:'**
+  String get chatFoundOne;
+
+  /// No description provided for @chatFoundMany.
+  ///
+  /// In en, this message translates to:
+  /// **'I found {count} services for you. They are:'**
+  String chatFoundMany(String count);
 }
 
 class _AppLocalizationsDelegate

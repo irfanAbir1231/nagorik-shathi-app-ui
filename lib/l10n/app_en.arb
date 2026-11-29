@@ -166,8 +166,6 @@
   "chatNotSent": "Not sent. Tap to try again.",
   "chatSending": "Sending…",
   "chatThinking": "Looking for programmes…",
-  "chatMatchesFound": "These are the matches I found for you.",
-  "chatNextStep": "Next step",
   "chatViewProgramme": "View programme",
   "errAiUnavailable": "The assistant is busy or took too long. Your message was kept. Please try again.",
   "voiceStart": "Speak",
@@ -480,5 +478,8 @@
   "checkEmailBody": "We sent a link to {email}. Open it, then sign in. Check the spam folder too.",
   "@checkEmailBody": {"placeholders": {"email": {"type": "String"}}},
   "resetEmailSent": "If {email} has an account, a reset link is on its way.",
-  "@resetEmailSent": {"placeholders": {"email": {"type": "String"}}}
+  "@resetEmailSent": {"placeholders": {"email": {"type": "String"}}},
+  "chatFoundOne": "I found 1 service for you. It is:",
+  "chatFoundMany": "I found {count} services for you. They are:",
+  "@chatFoundMany": {"placeholders": {"count": {"type": "String"}}}
 }

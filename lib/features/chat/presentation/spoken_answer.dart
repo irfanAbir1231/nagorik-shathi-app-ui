@@ -15,11 +15,11 @@ const _maxLength = 3000;
 String spokenAnswer(AppLocalizations l, Locale locale, ChatMessage message) {
   final programmes = message.opportunities;
   final text = programmes.isEmpty
-      ? message.text
+      ? message.plainText
       : [
           l.spokenProgrammeCount('${programmes.length}'),
           for (final (i, p) in programmes.indexed) l.spokenProgramme('${i + 1}', p.title.of(locale)),
-          if (message.kind == 'clarification') message.text,
+          if (message.kind == 'clarification') message.plainText,
         ].join(' ');
   return text.length > _maxLength ? text.substring(0, _maxLength) : text;
 }
