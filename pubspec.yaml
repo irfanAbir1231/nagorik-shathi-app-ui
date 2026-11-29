@@ -47,6 +47,8 @@ dependencies:
   path_provider: ^2.1.6
   url_launcher: ^6.3.3
   flutter_native_splash: ^2.4.8
+  google_sign_in: ^7.2.0
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -123,12 +125,14 @@ flutter_launcher_icons:
   adaptive_icon_foreground: assets/icon/icon_foreground.png
 
 flutter_native_splash:
-  # The launch screen is only the background colour. The mark and the loading
-  # dots come from the app's own splash, so there is one splash, not two.
+  # The mark shows the moment the icon is tapped. splash_mark.png is the app's
+  # AppMark at 150dp (4x) on a 288dp canvas, the same size and place as the
+  # in-app splash, and inside Android 12's circular icon area.
+  # Regenerate resources with: dart run flutter_native_splash:create
   color: "#214A75"
-  image: assets/icon/splash_blank.png
+  image: assets/icon/splash_mark.png
   android_12:
     color: "#214A75"
-    image: assets/icon/splash_blank.png
+    image: assets/icon/splash_mark.png
   ios: false
   web: false

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shebar_janala_app/core/network/api_result.dart';
+import 'package:shebar_janala_app/core/providers.dart';
+import 'package:shebar_janala_app/features/chat/data/chat_repository.dart';
 import 'package:shebar_janala_app/core/ui/theme.dart';
 import 'package:shebar_janala_app/features/chat/application/chat_controller.dart';
 import 'package:shebar_janala_app/features/chat/domain/chat.dart';
@@ -21,6 +24,19 @@ class FakeChat extends ChatController {
 
   @override
   Future<void> send(String text, {String? locale}) async => sent.add(text);
+}
+
+class FakeReports implements ChatRepository {
+  final reports = <(String, String)>[];
+
+  @override
+  Future<ApiResult<void>> report(ChatMessage message, String reason) async {
+    reports.add((message.id, reason));
+    return const Ok(null);
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 final now = DateTime.now();
@@ -48,8 +64,9 @@ final conversation = ChatState(conversationId: 'c1', messages: [
   ChatMessage(id: 'local-1', role: ChatRole.user, text: 'And for my son?', createdAt: now, state: SendState.failed),
 ]);
 
-Widget host(FakeChat chat, {Locale locale = const Locale('en')}) => ProviderScope(
+Widget host(FakeChat chat, {Locale locale = const Locale('en'), FakeReports? reports}) => ProviderScope(
       overrides: [
+        if (reports != null) chatRepositoryProvider.overrideWithValue(reports),
         chatControllerProvider.overrideWith(() => chat),
         canSpeakProvider.overrideWith((ref, language) async => false),
       ],
@@ -100,12 +117,27 @@ void main() {
     expect(chat.sent, ['Hello']);
   });
 
+  testWidgets('an assistant answer can be reported', (tester) async {
+    final reports = FakeReports();
+    await tester.pumpWidget(host(FakeChat(conversation), reports: reports));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Report this answer'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Offensive or harmful'));
+    await tester.pumpAndSettle();
+
+    expect(reports.reports, [('a1', 'offensive or harmful')]);
+    expect(find.text('Thank you. A person will review this answer.'), findsOneWidget);
+  });
+
   testWidgets('a conversation shows the day, engine, programme card and a failed message', (tester) async {
     await tester.pumpWidget(host(FakeChat(conversation)));
     await tester.pumpAndSettle();
 
     expect(find.text('Today'), findsOneWidget);
-    expect(find.text('Simulated AI'), findsOneWidget);
+    expect(find.text('These are the matches I found for you.'), findsOneWidget);
+    expect(find.textContaining('Simulated'), findsNothing);
     expect(find.text('Seed support'), findsOneWidget);
     expect(find.text('৳2,000 one-time'), findsOneWidget);
     expect(find.text('You may qualify'), findsOneWidget);

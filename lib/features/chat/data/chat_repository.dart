@@ -25,6 +25,21 @@ class ChatRepository {
     );
   }
 
+  /// `POST /feedback` — puts an assistant answer in the staff review queue. The
+  /// text goes along, because the queue shows only the comment.
+  Future<ApiResult<void>> report(ChatMessage message, String reason) {
+    final answer = message.text.length > 1800 ? message.text.substring(0, 1800) : message.text;
+    return api.post<void>(
+      '/feedback',
+      body: {
+        'kind': 'incorrect_information',
+        'messageId': message.id,
+        'comment': 'Reported AI answer ($reason): $answer',
+      },
+      parse: (_) {},
+    );
+  }
+
   Future<ApiResult<List<ConversationSummary>>> conversations() {
     return api.get<List<ConversationSummary>>(
       '/chat',

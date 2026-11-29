@@ -13,6 +13,8 @@ import '../../voice/application/voice_providers.dart';
 import '../../voice/presentation/voice_text.dart';
 import '../application/chat_controller.dart';
 import '../domain/chat.dart';
+import 'report_answer.dart';
+import 'spoken_answer.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
   const ChatScreen({super.key});
@@ -94,7 +96,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       if (text != null && text.isNotEmpty) _insertTranscript(text);
     });
 
-    // The engine of the latest reply says whether answers come from live AI.
+    // A reply written by a live model is labelled as such.
     final replies = chat.messages.where((m) => m.role == ChatRole.assistant);
     final lastReply = replies.isEmpty ? null : replies.last;
 
@@ -108,9 +110,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(l.assistantName, maxLines: 1, overflow: TextOverflow.ellipsis),
-              if (lastReply != null)
+              if (lastReply != null && !lastReply.isSimulated)
                 Text(
-                  lastReply.isSimulated ? l.aiSimulated : l.aiLive,
+                  l.aiLive,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: Colors.white.withValues(alpha: 0.85),
                       ),
@@ -573,12 +575,18 @@ class _MessageView extends StatelessWidget {
               ),
               child: SelectableText(message.text, style: theme.textTheme.bodyLarge?.copyWith(color: AppColors.ink)),
             ),
+            if (message.opportunities.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text(l.chatMatchesFound, style: theme.textTheme.titleSmall),
+              ),
             for (final o in message.opportunities)
               Padding(padding: const EdgeInsets.only(top: 8), child: _ProgrammeCard(item: o)),
             Row(children: [
               Text(time, style: theme.textTheme.labelSmall),
               const Spacer(),
               _ReadAloudButton(message: message),
+              ReportAnswerButton(message: message),
               IconButton(
                 visualDensity: VisualDensity.compact,
                 tooltip: l.copy,
@@ -591,12 +599,6 @@ class _MessageView extends StatelessWidget {
                 },
               ),
             ]),
-            if (message.isSimulated)
-              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Icon(Icons.info_outline_rounded, size: 14, color: theme.colorScheme.onSurfaceVariant),
-                const SizedBox(width: 4),
-                Expanded(child: Text(l.chatSimulatedNote, style: theme.textTheme.bodySmall)),
-              ]),
           ]),
         ),
       ]),
@@ -616,15 +618,28 @@ class _ReadAloudButton extends ConsumerWidget {
     if (ref.watch(canSpeakProvider(language)).value != true) return const SizedBox.shrink();
 
     final l = AppLocalizations.of(context);
-    final speaking = ref.watch(speakingProvider) == message.id;
+    final current = ref.watch(speakingProvider);
+    final speaking = current?.messageId == message.id;
+    final preparing = speaking && current!.preparing;
+
+    Future<void> toggle() async {
+      final messenger = ScaffoldMessenger.of(context);
+      final read = await ref.read(speakingProvider.notifier).toggle(
+            messageId: message.id,
+            text: spokenAnswer(l, Localizations.localeOf(context), message),
+            language: language,
+          );
+      if (!read) messenger.showSnackBar(SnackBar(content: Text(l.readAloudFailed)));
+    }
+
     return IconButton(
       visualDensity: VisualDensity.compact,
       tooltip: speaking ? l.stopReading : l.readAloud,
       color: speaking ? AppColors.primary : null,
-      icon: Icon(speaking ? Icons.stop_circle_rounded : Icons.volume_up_rounded, size: 20),
-      onPressed: () => ref
-          .read(speakingProvider.notifier)
-          .toggle(messageId: message.id, text: message.text, language: language),
+      icon: preparing
+          ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+          : Icon(speaking ? Icons.stop_circle_rounded : Icons.volume_up_rounded, size: 20),
+      onPressed: toggle,
     );
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shebar_janala_app/core/network/api_result.dart';
 import 'package:shebar_janala_app/core/ui/ui.dart';
 import 'package:shebar_janala_app/features/auth/application/auth_controller.dart';
 import 'package:shebar_janala_app/features/auth/domain/auth_user.dart';
@@ -22,6 +23,14 @@ class FakeAuth extends AuthController {
 
   @override
   Future<void> logout() async => loggedOut = true;
+
+  var deleted = false;
+
+  @override
+  Future<ApiResult<void>> deleteAccount() async {
+    deleted = true;
+    return const Ok(null);
+  }
 }
 
 class FakeSaved extends SavedController {
@@ -131,6 +140,26 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Sign out'));
     await tester.pumpAndSettle();
     expect(auth.loggedOut, isTrue);
+  });
+
+  testWidgets('deleting the account asks first', (tester) async {
+    final auth = FakeAuth();
+    await tester.pumpWidget(host(auth));
+    await tester.pumpAndSettle();
+    final link = find.widgetWithText(TextButton, 'Delete account');
+
+    await tester.ensureVisible(link);
+    await tester.tap(link);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(auth.deleted, isFalse);
+
+    await tester.tap(link);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete permanently'));
+    await tester.pumpAndSettle();
+    expect(auth.deleted, isTrue);
   });
 
   testWidgets('a small phone with large Bangla text does not overflow', (tester) async {

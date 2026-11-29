@@ -218,12 +218,6 @@ abstract class AppLocalizations {
   /// **'Reference: {id}'**
   String errReference(String id);
 
-  /// No description provided for @aiSimulated.
-  ///
-  /// In en, this message translates to:
-  /// **'Simulated AI'**
-  String get aiSimulated;
-
   /// No description provided for @aiLive.
   ///
   /// In en, this message translates to:
@@ -680,11 +674,11 @@ abstract class AppLocalizations {
   /// **'Looking for programmes…'**
   String get chatThinking;
 
-  /// No description provided for @chatSimulatedNote.
+  /// No description provided for @chatMatchesFound.
   ///
   /// In en, this message translates to:
-  /// **'Simulated AI. Eligibility decisions are the same as with live AI.'**
-  String get chatSimulatedNote;
+  /// **'These are the matches I found for you.'**
+  String get chatMatchesFound;
 
   /// No description provided for @chatNextStep.
   ///
@@ -1655,7 +1649,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutBody.
   ///
   /// In en, this message translates to:
-  /// **'Shebar Janala helps you find government programmes you may qualify for, learn what documents to bring, and keep track of your applications.\n\nEligibility results are a guide, not a decision. The office that runs a programme makes the final decision, so always confirm with them before you apply.'**
+  /// **'Shebar Janala helps you find government programmes you may qualify for, learn what documents to bring, and keep track of your applications.\n\nEligibility results are a guide, not a decision. The office that runs a programme makes the final decision, so always confirm with them before you apply.\n\nShebar Janala is not a government app and does not represent any government body. Check each programme with the official website or office shown on its page.'**
   String get aboutBody;
 
   /// No description provided for @signOutConfirmTitle.
@@ -1681,6 +1675,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Information comes from official sources where available. Always confirm with the office before you apply.'**
   String get homeTrustNote;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @googleNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? This also creates your account.'**
+  String get googleNewHint;
+
+  /// No description provided for @errGoogleSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in did not work. Please try again.'**
+  String get errGoogleSignIn;
+
+  /// No description provided for @reportAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this answer'**
+  String get reportAnswer;
+
+  /// No description provided for @reportAnswerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong with this answer?'**
+  String get reportAnswerTitle;
+
+  /// No description provided for @reportHarmful.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive or harmful'**
+  String get reportHarmful;
+
+  /// No description provided for @reportWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong information'**
+  String get reportWrong;
+
+  /// No description provided for @reportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportOther;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. A person will review this answer.'**
+  String get reportSent;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account, profile, chats, saved programmes and plans will be permanently deleted. This cannot be undone.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete permanently'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted.'**
+  String get accountDeleted;
+
+  /// No description provided for @readAloudFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read this aloud. Please try again.'**
+  String get readAloudFailed;
+
+  /// No description provided for @spokenProgrammeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, select, 1{I have got one programme for you. It is:} other{I have got {count} programmes for you. They are:}}'**
+  String spokenProgrammeCount(String count);
+
+  /// No description provided for @spokenProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'{position, select, 1{First} 2{Second} 3{Third} 4{Fourth} 5{Fifth} other{Next}}, {title}.'**
+  String spokenProgramme(String position, String title);
 }
 
 class _AppLocalizationsDelegate

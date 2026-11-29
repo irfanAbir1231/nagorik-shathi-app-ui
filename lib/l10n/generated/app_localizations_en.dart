@@ -76,9 +76,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aiSimulated => 'Simulated AI';
-
-  @override
   String get aiLive => 'Live AI';
 
   @override
@@ -325,8 +322,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatThinking => 'Looking for programmes…';
 
   @override
-  String get chatSimulatedNote =>
-      'Simulated AI. Eligibility decisions are the same as with live AI.';
+  String get chatMatchesFound => 'These are the matches I found for you.';
 
   @override
   String get chatNextStep => 'Next step';
@@ -905,7 +901,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Shebar Janala helps you find government programmes you may qualify for, learn what documents to bring, and keep track of your applications.\n\nEligibility results are a guide, not a decision. The office that runs a programme makes the final decision, so always confirm with them before you apply.';
+      'Shebar Janala helps you find government programmes you may qualify for, learn what documents to bring, and keep track of your applications.\n\nEligibility results are a guide, not a decision. The office that runs a programme makes the final decision, so always confirm with them before you apply.\n\nShebar Janala is not a government app and does not represent any government body. Check each programme with the official website or office shown on its page.';
 
   @override
   String get signOutConfirmTitle => 'Sign out?';
@@ -920,4 +916,76 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeTrustNote =>
       'Information comes from official sources where available. Always confirm with the office before you apply.';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get googleNewHint => 'New here? This also creates your account.';
+
+  @override
+  String get errGoogleSignIn =>
+      'Google sign-in did not work. Please try again.';
+
+  @override
+  String get reportAnswer => 'Report this answer';
+
+  @override
+  String get reportAnswerTitle => 'What is wrong with this answer?';
+
+  @override
+  String get reportHarmful => 'Offensive or harmful';
+
+  @override
+  String get reportWrong => 'Wrong information';
+
+  @override
+  String get reportOther => 'Something else';
+
+  @override
+  String get reportSent => 'Thank you. A person will review this answer.';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'Your account, profile, chats, saved programmes and plans will be permanently deleted. This cannot be undone.';
+
+  @override
+  String get deleteAccountConfirm => 'Delete permanently';
+
+  @override
+  String get accountDeleted => 'Your account was deleted.';
+
+  @override
+  String get readAloudFailed => 'Could not read this aloud. Please try again.';
+
+  @override
+  String spokenProgrammeCount(String count) {
+    String _temp0 = intl.Intl.selectLogic(count, {
+      '1': 'I have got one programme for you. It is:',
+      'other': 'I have got $count programmes for you. They are:',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spokenProgramme(String position, String title) {
+    String _temp0 = intl.Intl.selectLogic(position, {
+      '1': 'First',
+      '2': 'Second',
+      '3': 'Third',
+      '4': 'Fourth',
+      '5': 'Fifth',
+      'other': 'Next',
+    });
+    return '$_temp0, $title.';
+  }
 }

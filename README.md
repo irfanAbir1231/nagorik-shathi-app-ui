@@ -13,6 +13,41 @@ Citizen app for the Shebar Janala backend (`/api/v1/*`, Next.js). See the backen
    in the firewall). Plain HTTP is for development only.
 3. Demo login: `01712345678` / `1234`.
 
+## Sign in with Google
+
+New people register with "Continue with Google"; phone + PIN still signs in existing accounts.
+
+1. In Google Cloud Console, set up the OAuth consent screen, then create two OAuth client IDs:
+   - **Web application**: its ID is the value used below. No redirect URI is needed.
+   - **Android**: package `com.shebarjanala.shebar_janala_app` plus the SHA-1 of the signing key.
+     Add one for each key that signs the app: debug, upload, and Play App Signing.
+2. Backend: set `GOOGLE_CLIENT_ID=<web client ID>`.
+3. App: add `--dart-define=GOOGLE_SERVER_CLIENT_ID=<web client ID>` to `flutter run` / `flutter build`.
+
+Without the app setting the Google button is hidden. If the account chooser closes by itself and no
+error appears, check the Android client's package name and SHA-1.
+
+SMS sign-up and code sign-in are hidden unless built with `--dart-define=OTP_FLOWS=true`.
+
+## Release build
+
+Signing reads `android/key.properties` (git-ignored), which points at the Play upload keystore:
+
+```
+storeFile=C:/path/to/upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+Raise `version` in `pubspec.yaml` for every upload (the number after `+` must increase), then:
+
+```
+flutter build appbundle --release --dart-define=GOOGLE_SERVER_CLIENT_ID=<web client ID>
+```
+
+The bundle is written to `build/app/outputs/bundle/release/app-release.aab`.
+
 ## Test
 
 ```

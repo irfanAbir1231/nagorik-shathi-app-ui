@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shebar_janala_app/core/network/api_result.dart';
+import 'package:shebar_janala_app/core/providers.dart';
 import 'package:shebar_janala_app/features/auth/application/auth_controller.dart';
 import 'package:shebar_janala_app/features/auth/domain/auth_user.dart';
 import 'package:shebar_janala_app/features/auth/presentation/login_screen.dart';
@@ -17,10 +18,21 @@ class FakeAuth extends AuthController {
 
   @override
   Future<ApiResult<AuthUser>> login({required String phone, required String pin}) async => result;
+
+  @override
+  Future<ApiResult<AuthUser>?> signInWithGoogle({required String language}) async {
+    googleLanguage = language;
+    return result;
+  }
 }
 
-Widget host(ApiResult<AuthUser> result, Locale locale) => ProviderScope(
-      overrides: [authControllerProvider.overrideWith(() => FakeAuth(result))],
+String? googleLanguage;
+
+Widget host(ApiResult<AuthUser> result, Locale locale, {bool google = false}) => ProviderScope(
+      overrides: [
+        authControllerProvider.overrideWith(() => FakeAuth(result)),
+        googleSignInEnabledProvider.overrideWithValue(google),
+      ],
       child: MaterialApp(
         locale: locale,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -58,5 +70,18 @@ void main() {
     await tester.pumpWidget(host(const Err('X', 'x'), const Locale('en')));
     final pin = tester.widget<TextField>(find.byType(TextField).at(1));
     expect(pin.obscureText, isTrue);
+  });
+
+  testWidgets('the Google button is hidden in a build without a client ID', (tester) async {
+    await tester.pumpWidget(host(const Err('X', 'x'), const Locale('en')));
+    expect(find.text('Continue with Google'), findsNothing);
+  });
+
+  testWidgets('Google sign-in sends the screen language and shows a failure', (tester) async {
+    await tester.pumpWidget(host(const Err('GOOGLE_SIGN_IN', 'x'), const Locale('en'), google: true));
+    await tester.tap(find.text('Continue with Google'));
+    await tester.pumpAndSettle();
+    expect(googleLanguage, 'en');
+    expect(find.text('Google sign-in did not work. Please try again.'), findsOneWidget);
   });
 }

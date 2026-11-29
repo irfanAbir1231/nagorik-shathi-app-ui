@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/config.dart';
 import '../../../core/i18n/error_text.dart';
 import '../../../core/network/api_result.dart';
+import '../../../core/providers.dart';
 import '../../../core/ui/ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/auth_controller.dart';
@@ -57,6 +58,25 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         _requestId = result.requestId;
       });
     }
+  }
+
+  Future<void> _google(AppLocalizations l) async {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final result = await ref
+        .read(authControllerProvider.notifier)
+        .signInWithGoogle(language: Localizations.localeOf(context).languageCode);
+    if (!mounted || result is Ok<AuthUser>) return;
+    setState(() {
+      _busy = false;
+      if (result is Err<AuthUser>) {
+        _error = errorText(l, result);
+        _requestId = result.requestId;
+      }
+    });
   }
 
   @override
@@ -141,6 +161,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               const SizedBox(height: 4),
               Text(l.signInSubtitle, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
               const SizedBox(height: 20),
+              if (ref.watch(googleSignInEnabledProvider)) ...[
+                OutlinedButton.icon(
+                  onPressed: _busy ? null : () => _google(l),
+                  icon: const ExcludeSemantics(
+                    child: Text('G', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                  ),
+                  label: Text(l.continueWithGoogle),
+                ),
+                const SizedBox(height: 6),
+                Text(l.googleNewHint, textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
+                const SizedBox(height: 14),
+                _OrDivider(label: l.orDivider),
+                const SizedBox(height: 14),
+              ],
               TextFormField(
                 controller: _phone,
                 keyboardType: TextInputType.phone,
@@ -161,13 +195,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 onSubmitted: (_) => _submit(l),
                 validator: (v) => (v == null || !RegExp(r'^\d{4,6}$').hasMatch(v)) ? l.errPin : null,
               ),
-              if (AppConfig.otpFlows)
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton(onPressed: () => context.push('/forgot-pin'), child: Text(l.forgotPin)),
-                )
-              else
-                const SizedBox(height: 12),
+              // Also where an administrator-issued reset code is entered, so it
+              // stays available without SMS.
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(onPressed: () => context.push('/forgot-pin'), child: Text(l.forgotPin)),
+              ),
               if (_error != null) ...[
                 AuthErrorBox(message: _error!, requestId: _requestId),
                 const SizedBox(height: 14),
@@ -181,14 +214,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               // These all need an SMS code; hidden when the backend cannot send one.
               if (AppConfig.otpFlows) ...[
                 const SizedBox(height: 14),
-                Row(children: [
-                  const Expanded(child: Divider()),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Text(l.orDivider, style: theme.textTheme.bodySmall),
-                  ),
-                  const Expanded(child: Divider()),
-                ]),
+                _OrDivider(label: l.orDivider),
                 const SizedBox(height: 14),
                 OutlinedButton.icon(
                   onPressed: _busy ? null : () => context.push('/otp-login'),
@@ -201,6 +227,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ),
       ),
     );
+  }
+}
+
+class _OrDivider extends StatelessWidget {
+  const _OrDivider({required this.label});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(children: [
+      const Expanded(child: Divider()),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Text(label, style: Theme.of(context).textTheme.bodySmall),
+      ),
+      const Expanded(child: Divider()),
+    ]);
   }
 }
 

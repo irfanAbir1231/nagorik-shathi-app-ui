@@ -76,9 +76,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get aiSimulated => 'সিমুলেটেড এআই';
-
-  @override
   String get aiLive => 'লাইভ এআই';
 
   @override
@@ -326,8 +323,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chatThinking => 'কর্মসূচি খোঁজা হচ্ছে…';
 
   @override
-  String get chatSimulatedNote =>
-      'সিমুলেটেড এআই। যোগ্যতার সিদ্ধান্ত লাইভ এআই-এর মতোই।';
+  String get chatMatchesFound => 'আপনার জন্য এই মিলগুলো পেয়েছি।';
 
   @override
   String get chatNextStep => 'পরবর্তী ধাপ';
@@ -902,7 +898,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'সেবার জানালা আপনাকে সেই সরকারি কর্মসূচিগুলো খুঁজে দেয় যেগুলো আপনি পেতে পারেন, কোন কাগজপত্র লাগবে তা জানায় এবং আবেদনের অগ্রগতি মনে রাখতে সাহায্য করে।\n\nযোগ্যতার ফলাফল একটি নির্দেশনা, চূড়ান্ত সিদ্ধান্ত নয়। কর্মসূচি পরিচালনাকারী অফিসই চূড়ান্ত সিদ্ধান্ত নেয়, তাই আবেদনের আগে অবশ্যই তাদের সঙ্গে নিশ্চিত হয়ে নিন।';
+      'সেবার জানালা আপনাকে সেই সরকারি কর্মসূচিগুলো খুঁজে দেয় যেগুলো আপনি পেতে পারেন, কোন কাগজপত্র লাগবে তা জানায় এবং আবেদনের অগ্রগতি মনে রাখতে সাহায্য করে।\n\nযোগ্যতার ফলাফল একটি নির্দেশনা, চূড়ান্ত সিদ্ধান্ত নয়। কর্মসূচি পরিচালনাকারী অফিসই চূড়ান্ত সিদ্ধান্ত নেয়, তাই আবেদনের আগে অবশ্যই তাদের সঙ্গে নিশ্চিত হয়ে নিন।\n\nসেবার জানালা সরকারি অ্যাপ নয় এবং কোনো সরকারি সংস্থার প্রতিনিধিত্ব করে না। প্রতিটি কর্মসূচির তথ্য তার পাতায় দেওয়া সরকারি ওয়েবসাইট বা অফিস থেকে যাচাই করুন।';
 
   @override
   String get signOutConfirmTitle => 'সাইন আউট করবেন?';
@@ -917,4 +913,80 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get homeTrustNote =>
       'তথ্য যেখানে সম্ভব সরকারি উৎস থেকে নেওয়া। আবেদনের আগে অবশ্যই অফিসে নিশ্চিত হয়ে নিন।';
+
+  @override
+  String get continueWithGoogle => 'Google দিয়ে চালিয়ে যান';
+
+  @override
+  String get googleNewHint => 'নতুন? এতেই আপনার অ্যাকাউন্ট খুলে যাবে।';
+
+  @override
+  String get errGoogleSignIn =>
+      'Google দিয়ে সাইন ইন করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get reportAnswer => 'এই উত্তর রিপোর্ট করুন';
+
+  @override
+  String get reportAnswerTitle => 'এই উত্তরে কী সমস্যা?';
+
+  @override
+  String get reportHarmful => 'আপত্তিকর বা ক্ষতিকর';
+
+  @override
+  String get reportWrong => 'ভুল তথ্য';
+
+  @override
+  String get reportOther => 'অন্য কিছু';
+
+  @override
+  String get reportSent => 'ধন্যবাদ। একজন মানুষ এই উত্তরটি যাচাই করবেন।';
+
+  @override
+  String get privacyPolicy => 'গোপনীয়তা নীতি';
+
+  @override
+  String get deleteAccount => 'অ্যাকাউন্ট মুছুন';
+
+  @override
+  String get deleteAccountTitle => 'অ্যাকাউন্ট মুছবেন?';
+
+  @override
+  String get deleteAccountBody =>
+      'আপনার অ্যাকাউন্ট, প্রোফাইল, কথোপকথন, সংরক্ষিত কর্মসূচি ও পরিকল্পনা স্থায়ীভাবে মুছে যাবে। আর ফেরানো যাবে না।';
+
+  @override
+  String get deleteAccountConfirm => 'স্থায়ীভাবে মুছুন';
+
+  @override
+  String get accountDeleted => 'আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে।';
+
+  @override
+  String get readAloudFailed => 'পড়ে শোনানো যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String spokenProgrammeCount(String count) {
+    String _temp0 = intl.Intl.selectLogic(count, {
+      '1': 'আমি আপনার জন্য একটি কর্মসূচি পেয়েছি। সেটি হলো:',
+      '2': 'আমি আপনার জন্য দুটি কর্মসূচি পেয়েছি। সেগুলো হলো:',
+      '3': 'আমি আপনার জন্য তিনটি কর্মসূচি পেয়েছি। সেগুলো হলো:',
+      '4': 'আমি আপনার জন্য চারটি কর্মসূচি পেয়েছি। সেগুলো হলো:',
+      '5': 'আমি আপনার জন্য পাঁচটি কর্মসূচি পেয়েছি। সেগুলো হলো:',
+      'other': 'আমি আপনার জন্য $countটি কর্মসূচি পেয়েছি। সেগুলো হলো:',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String spokenProgramme(String position, String title) {
+    String _temp0 = intl.Intl.selectLogic(position, {
+      '1': 'প্রথমটি',
+      '2': 'দ্বিতীয়টি',
+      '3': 'তৃতীয়টি',
+      '4': 'চতুর্থটি',
+      '5': 'পঞ্চমটি',
+      'other': 'পরেরটি',
+    });
+    return '$_temp0, $title।';
+  }
 }

@@ -14,6 +14,11 @@ class AuthRepository {
   Future<ApiResult<AuthUser>> login({required String phone, required String pin}) =>
       _signIn('/auth/login', {'phone': phone.trim(), 'pin': pin});
 
+  /// `POST /auth/google` — signs in with a Google ID token, creating the account
+  /// on first use. [language] is only used for a new account.
+  Future<ApiResult<AuthUser>> loginWithGoogle({required String idToken, required String language}) =>
+      _signIn('/auth/google', {'idToken': idToken, 'language': language});
+
   /// `POST /auth/otp` — sends a one-time code by SMS.
   Future<ApiResult<OtpIssue>> requestOtp(String phone, OtpPurpose purpose) {
     return api.post<OtpIssue>(
@@ -91,6 +96,14 @@ class AuthRepository {
       if (data['authenticated'] != true) return null;
       return AuthUser.fromJson(data['user'] as Map<String, dynamic>);
     });
+  }
+
+  /// `DELETE /users/me` — permanently deletes the account and its data. The
+  /// local tokens are wiped only once the server confirms.
+  Future<ApiResult<void>> deleteAccount() async {
+    final result = await api.delete<void>('/users/me', body: {'confirm': 'DELETE'}, parse: (_) {});
+    if (result is Ok<void>) await tokens.clear();
+    return result;
   }
 
   /// Revokes the session server-side (best effort), then wipes local tokens.

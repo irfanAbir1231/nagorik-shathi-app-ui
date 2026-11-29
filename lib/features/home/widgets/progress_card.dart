@@ -48,19 +48,25 @@ class _CardShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Material(
-      color: Colors.transparent,
-      child: Ink(
-        decoration: BoxDecoration(
-          color: gradient == null ? scheme.surface : null,
-          gradient: gradient,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.6), width: kHairline),
-          boxShadow: [BoxShadow(color: const Color(0x59123456), blurRadius: 14, offset: const Offset(0, 6))],
-        ),
+    final radius = BorderRadius.circular(24);
+    // The shadow is painted outside the Material: an Ink decoration is clipped
+    // to a plain rectangle, which showed as square corners around the card.
+    // Gradients must be opaque, or the shadow shows through the card.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: gradient == null ? scheme.surface : null,
+        gradient: gradient,
+        borderRadius: radius,
+        border: Border.all(color: Colors.white.withValues(alpha: 0.6), width: kHairline),
+        boxShadow: const [BoxShadow(color: Color(0x59123456), blurRadius: 14, offset: Offset(0, 6))],
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
         child: Tap(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: radius,
           child: Padding(padding: const EdgeInsets.all(18), child: child),
         ),
       ),
@@ -214,7 +220,10 @@ class _StartCard extends StatelessWidget {
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [AppColors.sun.withValues(alpha: 0.28), theme.colorScheme.primaryContainer.withValues(alpha: 0.7)],
+        colors: [
+          Color.alphaBlend(AppColors.sun.withValues(alpha: 0.28), Colors.white),
+          Color.alphaBlend(theme.colorScheme.primaryContainer.withValues(alpha: 0.7), Colors.white),
+        ],
       ),
       child: Row(children: [
         Expanded(

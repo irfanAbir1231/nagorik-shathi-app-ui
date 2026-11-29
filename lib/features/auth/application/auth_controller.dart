@@ -112,6 +112,19 @@ class AuthController extends AsyncNotifier<AuthUser?> {
   Future<ApiResult<AuthUser>> login({required String phone, required String pin}) =>
       _adopt(ref.read(authRepositoryProvider).login(phone: phone, pin: pin));
 
+  /// Null when the person closed the account chooser: nothing to report.
+  Future<ApiResult<AuthUser>?> signInWithGoogle({required String language}) async {
+    final String? idToken;
+    try {
+      idToken = await ref.read(googleAuthProvider).idToken();
+    } catch (e) {
+      debugPrint('Google sign-in failed: $e');
+      return const Err(ErrorCodes.googleSignIn, 'Google sign-in failed');
+    }
+    if (idToken == null) return null;
+    return _adopt(ref.read(authRepositoryProvider).loginWithGoogle(idToken: idToken, language: language));
+  }
+
   Future<ApiResult<AuthUser>> register({
     required String phone,
     required String code,
@@ -131,6 +144,19 @@ class AuthController extends AsyncNotifier<AuthUser?> {
 
   Future<void> logout() async {
     await ref.read(authRepositoryProvider).logout();
+    _leave();
+  }
+
+  /// On success the account no longer exists and the sign-in screen shows.
+  Future<ApiResult<void>> deleteAccount() async {
+    final result = await ref.read(authRepositoryProvider).deleteAccount();
+    if (result is Ok<void>) _leave();
+    return result;
+  }
+
+  void _leave() {
+    // Best effort: signing out of the app must not depend on Google.
+    unawaited(ref.read(googleAuthProvider).signOut().catchError((Object _) {}));
     _forget();
     state = const AsyncData(null);
   }
