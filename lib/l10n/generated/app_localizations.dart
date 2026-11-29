@@ -221,7 +221,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiSimulated.
   ///
   /// In en, this message translates to:
-  /// **'Simulated AI'**
+  /// **'Smart matching'**
   String get aiSimulated;
 
   /// No description provided for @aiLive.
@@ -683,7 +683,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatSimulatedNote.
   ///
   /// In en, this message translates to:
-  /// **'Simulated AI. Eligibility decisions are the same as with live AI.'**
+  /// **'Ready-made reply. Fixed rules decide eligibility.'**
   String get chatSimulatedNote;
 
   /// No description provided for @chatNextStep.

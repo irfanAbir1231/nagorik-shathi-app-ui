@@ -76,7 +76,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get aiSimulated => 'সিমুলেটেড এআই';
+  String get aiSimulated => 'স্মার্ট ম্যাচিং';
 
   @override
   String get aiLive => 'লাইভ এআই';
@@ -327,7 +327,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get chatSimulatedNote =>
-      'সিমুলেটেড এআই। যোগ্যতার সিদ্ধান্ত লাইভ এআই-এর মতোই।';
+      'আগে থেকে তৈরি উত্তর। যোগ্যতা ঠিক হয় নির্দিষ্ট নিয়মে।';
 
   @override
   String get chatNextStep => 'পরবর্তী ধাপ';

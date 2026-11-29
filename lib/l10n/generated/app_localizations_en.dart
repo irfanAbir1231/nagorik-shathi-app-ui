@@ -76,7 +76,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aiSimulated => 'Simulated AI';
+  String get aiSimulated => 'Smart matching';
 
   @override
   String get aiLive => 'Live AI';
@@ -326,7 +326,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatSimulatedNote =>
-      'Simulated AI. Eligibility decisions are the same as with live AI.';
+      'Ready-made reply. Fixed rules decide eligibility.';
 
   @override
   String get chatNextStep => 'Next step';

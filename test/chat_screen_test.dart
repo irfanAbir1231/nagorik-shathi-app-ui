@@ -136,7 +136,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Today'), findsOneWidget);
-    expect(find.text('Simulated AI'), findsOneWidget);
+    expect(find.text('Smart matching'), findsOneWidget);
     expect(find.text('Seed support'), findsOneWidget);
     expect(find.text('৳2,000 one-time'), findsOneWidget);
     expect(find.text('You may qualify'), findsOneWidget);
