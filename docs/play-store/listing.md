@@ -59,7 +59,7 @@ Sources: [list the official source websites, for example https://dss.gov.bd]
 ## Store settings
 
 - Category: choose between **Social** and **Productivity**
-- Contact email: the same address as the backend's `SUPPORT_EMAIL`
+- Contact email: irfanhakim@iut-dhaka.edu (also set as `SUPPORT_EMAIL` on the backend)
 - Privacy policy URL: `https://nagorik-shathi-app.vercel.app/en/privacy`
 - Account deletion URL: `https://nagorik-shathi-app.vercel.app/en/delete-account`
 
