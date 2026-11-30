@@ -1,12 +1,18 @@
 <bn-BD>
-• সহায়কের নতুন উত্তর এখন স্বয়ংক্রিয়ভাবে পড়ে শোনানো হয়।
-• সহায়কের উত্তরে মিলে যাওয়া কর্মসূচির সংখ্যা ও নাম আরও সহজভাবে দেখুন।
-• ইমেইল দিয়ে অ্যাকাউন্ট খুলুন ও সাইন ইন করুন।
-• ভয়েস ইনপুট ও হোম স্ক্রিনের প্রদর্শন উন্নত করা হয়েছে।
+সেবার জানালার প্রথম সংস্করণ:
+• যে সহায়তা কর্মসূচি পেতে পারেন তা খুঁজুন
+• বাংলায় লিখে বা বলে প্রশ্ন করুন, উত্তর শুনুন
+• যোগ্যতার ধারণা ও প্রয়োজনীয় কাগজপত্র জানুন
+• কর্মসূচি সংরক্ষণ করুন ও আবেদনের ধাপ মনে রাখুন
+• Google, ইমেইল বা মোবাইল নম্বর দিয়ে সাইন ইন
+• বাংলা ও ইংরেজি, বড় লেখার সুবিধা
 </bn-BD>
 <en-US>
-• New assistant replies are now read aloud automatically.
-• See a simpler summary with the number and names of matching programmes.
-• Create an account and sign in with email.
-• Improved voice input and Home screen appearance.
+First release of Shebar Janala:
+• Find support programmes you may qualify for
+• Ask by typing or speaking, and listen to the answer
+• Check likely eligibility and the documents needed
+• Save programmes and track your application steps
+• Sign in with Google, email or mobile number
+• Bangla and English, with larger text sizes
 </en-US>
