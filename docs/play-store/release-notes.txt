@@ -1,0 +1,12 @@
+<bn-BD>
+• সহায়কের নতুন উত্তর এখন স্বয়ংক্রিয়ভাবে পড়ে শোনানো হয়।
+• সহায়কের উত্তরে মিলে যাওয়া কর্মসূচির সংখ্যা ও নাম আরও সহজভাবে দেখুন।
+• ইমেইল দিয়ে অ্যাকাউন্ট খুলুন ও সাইন ইন করুন।
+• ভয়েস ইনপুট ও হোম স্ক্রিনের প্রদর্শন উন্নত করা হয়েছে।
+</bn-BD>
+<en-US>
+• New assistant replies are now read aloud automatically.
+• See a simpler summary with the number and names of matching programmes.
+• Create an account and sign in with email.
+• Improved voice input and Home screen appearance.
+</en-US>
