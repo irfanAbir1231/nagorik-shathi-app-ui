@@ -29,7 +29,17 @@ Copy into Play Console after checking every statement against the live app.
 
 গুরুত্বপূর্ণ: সেবার জানালা সরকারি অ্যাপ নয় এবং কোনো সরকারি সংস্থার প্রতিনিধিত্ব করে না। প্রতিটি কর্মসূচির পাতায় সংশ্লিষ্ট অফিস বা সরকারি ওয়েবসাইটের তথ্য দেওয়া থাকে; আবেদনের আগে সেখান থেকে যাচাই করুন। যোগ্যতার ফলাফল একটি নির্দেশনা, চূড়ান্ত সিদ্ধান্ত নয়। সহায়ক আপনার প্রশ্ন বুঝতে কৃত্রিম বুদ্ধিমত্তা ব্যবহার করে এবং ভুল করতে পারে।
 
-তথ্যের উৎস: [সরকারি উৎসের ওয়েবসাইটগুলোর তালিকা দিন, যেমন https://dss.gov.bd]
+তথ্যের উৎস:
+https://dss.gov.bd
+https://dwa.gov.bd
+https://dghs.gov.bd
+https://dyd.gov.bd
+https://nlaso.gov.bd
+https://pmeat.gov.bd
+https://wewb.gov.bd
+https://pkb.gov.bd
+https://upension.gov.bd
+https://socialprotection.gov.bd
 
 ## Store listing: English (en-US)
 
@@ -50,11 +60,21 @@ Shebar Janala helps you find support programmes you may qualify for.
 
 Important: Shebar Janala is not a government app and does not represent any government body. Each programme page shows the office or official website concerned; confirm there before you apply. Eligibility results are a guide, not a decision. The assistant uses AI to understand your questions and can make mistakes.
 
-Sources: [list the official source websites, for example https://dss.gov.bd]
+Sources:
+https://dss.gov.bd
+https://dwa.gov.bd
+https://dghs.gov.bd
+https://dyd.gov.bd
+https://nlaso.gov.bd
+https://pmeat.gov.bd
+https://wewb.gov.bd
+https://pkb.gov.bd
+https://upension.gov.bd
+https://socialprotection.gov.bd
 
 ## Release notes
 
-প্রথম সংস্করণ। / First release.
+Use `release-notes.txt` (Bangla and English).
 
 ## Store settings
 
@@ -63,7 +83,7 @@ Sources: [list the official source websites, for example https://dss.gov.bd]
 - Privacy policy URL: `https://nagorik-shathi-app.vercel.app/en/privacy`
 - Account deletion URL: `https://nagorik-shathi-app.vercel.app/en/delete-account`
 
-Both URLs work only after the backend is deployed.
+Both pages are live.
 
 ## App content declarations
 
@@ -76,7 +96,7 @@ Both URLs work only after the backend is deployed.
 | Health | Review the health apps form: the app lists health programmes and stores optional health information |
 | Content rating | Reference or utility app; declare AI-generated content where asked |
 | AI-generated content | Replies are ready-made templates unless a writing model is set on the server; AI interprets questions and reads answers aloud. Check the form wording. Answers can be reported with the flag button under each one |
-| App access | Sign-in required. Give reviewers a phone number and PIN account that exists on the live server |
+| App access | Sign-in required. Give reviewers the reviewer phone number and PIN |
 
 ## Data safety
 
