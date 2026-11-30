@@ -74,7 +74,7 @@ https://socialprotection.gov.bd
 
 ## Release notes
 
-প্রথম সংস্করণ। / First release.
+Use `release-notes.txt` (Bangla and English).
 
 ## Store settings
 
@@ -96,7 +96,7 @@ Both pages are live.
 | Health | Review the health apps form: the app lists health programmes and stores optional health information |
 | Content rating | Reference or utility app; declare AI-generated content where asked |
 | AI-generated content | Replies are ready-made templates unless a writing model is set on the server; AI interprets questions and reads answers aloud. Check the form wording. Answers can be reported with the flag button under each one |
-| App access | Sign-in required. Give reviewers a phone number and PIN account that exists on the live server |
+| App access | Sign-in required. Give reviewers the reviewer phone number and PIN |
 
 ## Data safety
 
