@@ -43,6 +43,12 @@ class PlanController extends AsyncNotifier<List<ActionPlan>> {
     final result = await ref.read(planRepositoryProvider).setTaskStatus(taskId, status);
     if (result is Err<void>) {
       state = AsyncData(before);
+      // The list on screen is out of date (the plan was changed elsewhere, or
+      // belongs to an earlier session): fetch the server's copy, so the next
+      // tap acts on tasks that exist.
+      if (result.code == ErrorCodes.notFound || result.code == ErrorCodes.forbidden) {
+        ref.invalidateSelf();
+      }
       return result;
     }
     return null;

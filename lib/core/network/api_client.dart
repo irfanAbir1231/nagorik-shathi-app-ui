@@ -248,7 +248,16 @@ class ApiClient {
     final refresh = await tokens.readRefreshToken();
     if (refresh == null) return false;
     try {
-      final response = await _refreshDio.put<dynamic>('/auth/session', data: {'refreshToken': refresh});
+      final response = await _refreshDio.put<dynamic>(
+        '/auth/session',
+        data: {'refreshToken': refresh},
+        // The server rotates the token as soon as it receives this request. If
+        // the phone gives up waiting before the answer arrives (a cold server,
+        // a slow link), the new token is lost and the one kept here is already
+        // spent: presenting it again later reads as token theft and signs this
+        // account out everywhere, the website included. So wait generously.
+        options: Options(receiveTimeout: const Duration(seconds: 90)),
+      );
       final result = parseEnvelope<Map<String, dynamic>>(response, (d) => d as Map<String, dynamic>);
       switch (result) {
         case Ok<Map<String, dynamic>>(:final data):
@@ -268,6 +277,10 @@ class ApiClient {
       }
     } on DioException {
       // Offline: keep the refresh token. Bad signal must not sign anyone out.
+      return false;
+    } catch (_) {
+      // The phone's secure storage failed. Report "not renewed" rather than
+      // throwing into every request that is waiting on this refresh.
       return false;
     }
   }

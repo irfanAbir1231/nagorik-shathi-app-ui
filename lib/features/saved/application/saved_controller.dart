@@ -45,6 +45,7 @@ class SavedController extends AsyncNotifier<List<SavedItem>> {
     final result = await ref.read(savedRepositoryProvider).setStatus(savedId, status);
     if (result is Err<void>) {
       state = AsyncData(before);
+      _reloadIfStale(result);
       return result;
     }
     return null;
@@ -59,9 +60,16 @@ class SavedController extends AsyncNotifier<List<SavedItem>> {
     final result = await ref.read(savedRepositoryProvider).remove(savedId);
     if (result is Err<void>) {
       state = AsyncData(before);
+      _reloadIfStale(result);
       return (removed: null, error: result);
     }
     return (removed: item, error: null);
+  }
+
+  /// The list on screen is out of date (changed elsewhere, or from an earlier
+  /// session): fetch the server's copy so the next action targets real items.
+  void _reloadIfStale(Err<dynamic> error) {
+    if (error.code == ErrorCodes.notFound || error.code == ErrorCodes.forbidden) ref.invalidateSelf();
   }
 
   /// Puts back an item removed a moment ago, keeping its status and note.

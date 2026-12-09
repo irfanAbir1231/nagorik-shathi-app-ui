@@ -22,19 +22,50 @@ class SecureTokenStore implements TokenStore {
   @override
   String? get accessToken => _access;
 
+  /// The refresh token most recently saved, so a keystore hiccup on a later
+  /// read does not lose a session that is still valid.
+  String? _refresh;
+
   @override
-  Future<String?> readRefreshToken() => _storage.read(key: _refreshKey);
+  Future<String?> readRefreshToken() async {
+    if (_refresh case final known?) return known;
+    try {
+      return _refresh = await _storage.read(key: _refreshKey);
+    } catch (_) {
+      // Unreadable (for example restored from a backup onto another phone, whose
+      // keystore cannot decrypt it). It can never be used: drop it, so the app
+      // shows sign-in instead of failing every request.
+      try {
+        await _storage.delete(key: _refreshKey);
+      } catch (_) {}
+      return null;
+    }
+  }
 
   @override
   Future<void> save({required String accessToken, required String refreshToken}) async {
     _access = accessToken;
-    await _storage.write(key: _refreshKey, value: refreshToken);
+    _refresh = refreshToken;
+    try {
+      await _storage.write(key: _refreshKey, value: refreshToken);
+    } catch (_) {
+      // One retry after clearing the entry: a corrupt value can block the write.
+      try {
+        await _storage.delete(key: _refreshKey);
+        await _storage.write(key: _refreshKey, value: refreshToken);
+      } catch (_) {
+        // Kept in memory for this run; the next sign-in stores it again.
+      }
+    }
   }
 
   @override
   Future<void> clear() async {
     _access = null;
-    await _storage.delete(key: _refreshKey);
+    _refresh = null;
+    try {
+      await _storage.delete(key: _refreshKey);
+    } catch (_) {}
   }
 }
 
