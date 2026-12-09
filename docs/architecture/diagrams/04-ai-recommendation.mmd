@@ -1,0 +1,83 @@
+%%{init: {"theme":"base","look":"classic","layout":"dagre","fontFamily":"Arial, Helvetica, sans-serif","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"15px","lineColor":"#475569","primaryTextColor":"#0f172a","clusterBkg":"#f8fafc","clusterBorder":"#94a3b8","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"basis","nodeSpacing":40,"rankSpacing":55,"htmlLabels":true}}}%%
+flowchart TB
+  START["Citizen describes their situation in Flutter or on the web"]
+
+  subgraph S1["Prepare: citizen runtime (Z2)"]
+    A["1. Check sign-in and limits,<br/>then remove direct identifiers"]
+  end
+
+  subgraph S2["Understand: AI Gateway (Z3), probabilistic"]
+    B["2. Detect intent and stated facts;<br/>flag likely prompt injection"]
+  end
+  EXT1["External AI provider"]
+
+  subgraph S3["Decide: citizen runtime (Z2), deterministic after step 3"]
+    direction TB
+    C["3. Evidence ledger: accept a fact,<br/>ask the citizen, or leave it unknown"]
+    DD["4. Find current published services:<br/>filters, then keyword and vector search"]
+    E{{"5. Rule engine<br/>uses approved rule versions only"}}
+    R1["Potentially eligible<br/>all hard rules met"]
+    R2["More information needed<br/>missing fact or approved rule"]
+    R3["Appears ineligible<br/>a hard rule is not met"]
+    F["6. Rank services and lock the response plan:<br/>verdicts, reasons, versions and sources"]
+    C --> DD --> E
+    E --> R1 & R2 & R3
+    R1 & R2 & R3 --> F
+  end
+  KB[("Published versions,<br/>approved rules and<br/>knowledge index")]
+  LOG[("Protected<br/>decision record")]
+
+  subgraph S4["Explain: AI Gateway (Z3), probabilistic"]
+    direction TB
+    G["7. Write an explanation<br/>from the locked plan only"]
+    V["8. Verifier model reads the draft<br/>and returns typed findings"]
+    G --> V
+  end
+  EXT2["External AI provider"]
+
+  subgraph S5["Check: citizen runtime (Z2), deterministic"]
+    direction TB
+    H{{"9. Do the amounts, verdicts<br/>and service names match the plan?"}}
+    T["Use the safe template<br/>for the locked plan"]
+    P{{"10. Is every service<br/>still published?"}}
+    OUT["11. Show reasons and sources, and say that<br/>the responsible office makes the decision"]
+    X["Remove withdrawn services;<br/>show a rebuilt template"]
+    H -->|"yes"| P
+    H -->|"no"| T
+    T --> P
+    P -->|"yes"| OUT
+    P -->|"no"| X
+    X --> OUT
+  end
+
+  START -->|"HTTPS/REST"| A
+  A -->|"REST/mTLS, redacted text"| B
+  B -->|"HTTPS"| EXT1
+  B -->|"typed facts and confidence"| C
+  KB -->|"read-only SQL and vector search"| DD
+  F -.->|"async audit event"| LOG
+  F -->|"REST/mTLS, locked plan"| G
+  F -->|"injection flag or<br/>AI timeout"| T
+  G & V -->|"HTTPS"| EXT2
+  V -->|"draft and findings"| H
+
+  subgraph LEGEND["Legend"]
+    direction LR
+    L1["Existing logic kept"]
+    L2["Existing logic changed"]
+    L3["New recommendation"]
+    L4{{"Deterministic check"}}
+    L1 ~~~ L2 ~~~ L3 ~~~ L4
+  end
+  OUT ~~~ LEGEND
+
+  classDef existing fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+  classDef changed fill:#fef3c7,stroke:#b45309,color:#0f172a
+  classDef new fill:#dcfce7,stroke:#15803d,color:#0f172a
+  classDef external fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef inactive fill:#ffffff,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+  class A,C,R1,R2,R3,T,H,L1 existing
+  class B,DD,E,F,G,V,OUT,LOG,L2 changed
+  class KB,P,X,L3 new
+  class START,EXT1,EXT2 external
+  class L4 inactive

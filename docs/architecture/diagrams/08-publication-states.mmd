@@ -1,0 +1,17 @@
+%%{init: {"theme":"base","look":"classic","fontFamily":"Arial, Helvetica, sans-serif","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","primaryColor":"#dcfce7","primaryBorderColor":"#15803d","lineColor":"#475569"}}}%%
+stateDiagram-v2
+  direction LR
+  [*] --> Pending: valid candidate
+  Pending --> ChangesRequested: request changes
+  ChangesRequested --> Pending: submit new revision
+  Pending --> Snoozed: postpone
+  Snoozed --> Pending: reopen
+  Pending --> Duplicate: link to existing service
+  Pending --> Rejected: reject with reason
+  Pending --> Published: approve exact revision
+  Published --> Superseded: publish newer version
+  Published --> Revoked: withdraw now
+  Superseded --> [*]
+  Revoked --> [*]
+  Rejected --> [*]
+  Duplicate --> [*]

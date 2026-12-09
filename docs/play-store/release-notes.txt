@@ -1,5 +1,5 @@
 <bn-BD>
-সেবার জানালার প্রথম সংস্করণ:
+নাগরিক সাথীর প্রথম সংস্করণ:
 • যে সহায়তা কর্মসূচি পেতে পারেন তা খুঁজুন
 • বাংলায় লিখে বা বলে প্রশ্ন করুন, উত্তর শুনুন
 • যোগ্যতার ধারণা ও প্রয়োজনীয় কাগজপত্র জানুন
@@ -8,7 +8,7 @@
 • বাংলা ও ইংরেজি, বড় লেখার সুবিধা
 </bn-BD>
 <en-US>
-First release of Shebar Janala:
+First release of Nagorik Shathi:
 • Find support programmes you may qualify for
 • Ask by typing or speaking, and listen to the answer
 • Check likely eligibility and the documents needed

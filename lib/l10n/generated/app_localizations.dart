@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Shebar Janala'**
+  /// **'Nagorik Shathi'**
   String get appName;
 
   /// No description provided for @signInTitle.
@@ -1631,13 +1631,13 @@ abstract class AppLocalizations {
   /// No description provided for @aboutApp.
   ///
   /// In en, this message translates to:
-  /// **'About Shebar Janala'**
+  /// **'About Nagorik Shathi'**
   String get aboutApp;
 
   /// No description provided for @aboutBody.
   ///
   /// In en, this message translates to:
-  /// **'Shebar Janala helps you find government programmes you may qualify for, learn what documents to bring, and keep track of your applications.\n\nEligibility results are a guide, not a decision. The office that runs a programme makes the final decision, so always confirm with them before you apply.\n\nShebar Janala is not a government app and does not represent any government body. Check each programme with the official website or office shown on its page.'**
+  /// **'Nagorik Shathi helps you find government programmes you may qualify for, learn what documents to bring, and keep track of your applications.\n\nEligibility results are a guide, not a decision. The office that runs a programme makes the final decision, so always confirm with them before you apply.\n\nNagorik Shathi is not a government app and does not represent any government body. Check each programme with the official website or office shown on its page.'**
   String get aboutBody;
 
   /// No description provided for @signOutConfirmTitle.

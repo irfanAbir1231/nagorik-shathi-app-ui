@@ -1,0 +1,88 @@
+%%{init: {"theme":"base","look":"classic","layout":"dagre","fontFamily":"Arial, Helvetica, sans-serif","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"15px","lineColor":"#475569","primaryTextColor":"#0f172a","clusterBkg":"#f8fafc","clusterBorder":"#94a3b8","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"basis","nodeSpacing":40,"rankSpacing":55,"htmlLabels":true}}}%%
+flowchart TB
+  subgraph Z0["Z0: External Environment, users (untrusted)"]
+    direction LR
+    CL["Citizen devices<br/>Flutter app and browsers"]
+    ST["Managed staff devices"]
+  end
+
+  subgraph Z1["Z1: DMZ / Public Ingress (no application code, no data)"]
+    direction LR
+    EDGE["DDoS protection, CDN, WAF<br/>edge rate limits"]
+    GW["API gateway / reverse proxy<br/>TLS, routing, size limits"]
+    IAP["Admin access proxy<br/>staff sign-in, MFA, device check"]
+    EDGE -->|"F1: HTTPS 443"| GW
+  end
+
+  subgraph Z2["Z2: Internal Application Network"]
+    direction TB
+    subgraph RT["Application runtimes"]
+      direction LR
+      WRK["Worker and internal<br/>ingestion API"]
+      ADM["Admin runtime"]
+      CIT["Citizen runtime"]
+    end
+    POL{{"Network policy and workload identity<br/>F4: citizen. F5: worker. F7: all three<br/>F8: admin and worker. F12a: citizen and worker"}}
+    CE["Core egress proxy<br/>provider allow-list"]
+    WRK & ADM & CIT --- POL
+    POL -->|"F12a: HTTPS"| CE
+  end
+
+  subgraph Z3["Z3: AI Processing Network"]
+    direction TB
+    AIG["AI Gateway<br/>no database route"]
+    AIE["AI egress proxy<br/>provider allow-list"]
+    AIG -->|"F10a: HTTPS"| AIE
+  end
+
+  subgraph Z4["Z4: Scraper / Data Ingestion Network"]
+    direction TB
+    SW["Scraper workers<br/>no inbound route"]
+    SE["Scraper egress proxy<br/>source allow-list,<br/>blocks private addresses"]
+    SW -->|"F11a: HTTPS"| SE
+  end
+
+  subgraph Z5["Z5: Database / Data Network"]
+    direction TB
+    PG[("PostgreSQL<br/>one role per runtime")]
+    OBJ[("Object storage<br/>private endpoint")]
+    PG ~~~ OBJ
+  end
+
+  subgraph Z0B["Z0: External Environment, outside services (untrusted)"]
+    direction LR
+    IDP["Approved sign-in,<br/>SMS and map providers"]
+    AIP["Approved<br/>AI providers"]
+    GOV["Government<br/>websites"]
+  end
+
+  CL -->|"HTTPS 443"| EDGE
+  ST -->|"HTTPS 443"| IAP
+  GW -->|"F2: HTTPS 8443"| CIT
+  IAP -->|"F3: HTTPS 8443"| ADM
+  POL -->|"F4, F5: mTLS 8443"| AIG
+  SW -->|"F6: mTLS 8443"| WRK
+  POL -->|"F7: TLS 5432"| PG
+  POL -->|"F8: HTTPS 443"| OBJ
+  SW -->|"F9: HTTPS 443, write only"| OBJ
+  CE -->|"F12: HTTPS 443"| IDP
+  AIE -->|"F10: HTTPS 443"| AIP
+  SE -->|"F11: HTTPS 443"| GOV
+
+  subgraph LEGEND["Legend. Each box Z0 to Z5 is a trust boundary. All other traffic is denied."]
+    direction LR
+    L1["Existing code, changed"]
+    L2["New recommendation"]
+    L3["External, untrusted"]
+    L1 ~~~ L2 ~~~ L3
+  end
+  Z0B ~~~ LEGEND
+
+  classDef existing fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+  classDef changed fill:#fef3c7,stroke:#b45309,color:#0f172a
+  classDef new fill:#dcfce7,stroke:#15803d,color:#0f172a
+  classDef external fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef inactive fill:#ffffff,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+  class CIT,ADM,WRK,SW,L1 changed
+  class POL,EDGE,GW,IAP,AIG,AIE,SE,CE,PG,OBJ,L2 new
+  class CL,ST,IDP,AIP,GOV,L3 external

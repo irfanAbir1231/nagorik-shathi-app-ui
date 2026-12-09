@@ -1,0 +1,94 @@
+%%{init: {"theme":"base","look":"classic","layout":"dagre","fontFamily":"Arial, Helvetica, sans-serif","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"15px","lineColor":"#475569","primaryTextColor":"#0f172a","clusterBkg":"#f8fafc","clusterBorder":"#94a3b8","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"basis","nodeSpacing":40,"rankSpacing":55,"htmlLabels":true}}}%%
+flowchart TB
+  subgraph DELIVERY["Build and release"]
+    direction LR
+    GIT["Git<br/>repositories"]
+    CI["CI: tests, scans,<br/>signed artifacts"]
+    REG["Private<br/>image registry"]
+    STAGE["Staging: fake data<br/>and restore tests"]
+    CD["Approved deployment<br/>short-lived credentials"]
+    GIT --> CI --> REG --> STAGE --> CD
+  end
+  STORES["Google Play<br/>App Store after iOS readiness"]
+
+  subgraph USERS["External users"]
+    direction LR
+    DEV["Citizen phones"]
+    BRO["Citizen browsers"]
+    STF["Staff devices"]
+  end
+
+  subgraph PROD["Production account or project (cloud provider not chosen)"]
+    direction TB
+    subgraph EDGE["Managed public ingress"]
+      direction LR
+      CDN["DDoS, CDN and WAF"]
+      LB["API gateway /<br/>reverse proxy"]
+      IAP["Admin access proxy"]
+      CDN --> LB
+    end
+    subgraph COREC["Private application containers"]
+      direction LR
+      CIT["Citizen runtime<br/>2+ replicas across zones"]
+      ADM["Admin runtime<br/>scaled separately"]
+      WRK["Worker runtime"]
+    end
+    POL{{"Access rules per runtime<br/>SQL: all three. Files: admin and worker<br/>AI: citizen and worker"}}
+    subgraph AIC["Private AI containers"]
+      AIG["AI Gateway"]
+    end
+    subgraph SCC["Private scraper jobs"]
+      SCR["Scraper workers"]
+    end
+    subgraph DATA["Private managed data"]
+      direction LR
+      PG[("PostgreSQL primary<br/>+ standby in another zone")]
+      OBJ[("Versioned object storage<br/>raw, files, audit")]
+    end
+    subgraph PLAT["Shared platform services"]
+      direction LR
+      KMS["Secrets manager and<br/>encryption keys"]
+      OBS["Logs, metrics,<br/>traces and alerts"]
+    end
+  end
+
+  subgraph DR["Separate backup account in an approved location"]
+    BK[("Encrypted backups, point-in-time recovery,<br/>locked copies, tested restores")]
+  end
+
+  CI -->|"signed app release"| STORES
+  STORES -.->|"install and updates"| DEV
+  DEV -->|"HTTPS/REST"| CDN
+  BRO -->|"HTTPS"| CDN
+  STF -->|"HTTPS and MFA"| IAP
+  LB -->|"HTTPS"| CIT
+  IAP -->|"HTTPS"| ADM
+  CD -->|"deploy by image digest"| PROD
+  SCR -->|"REST/mTLS"| WRK
+  CIT & ADM & WRK --- POL
+  POL -->|"REST/mTLS"| AIG
+  POL -->|"SQL/TLS"| PG
+  POL -->|"HTTPS"| OBJ
+  SCR -->|"HTTPS, write only"| OBJ
+  DATA -.->|"encrypted copies"| BK
+
+  subgraph LEGEND["Legend. All runtimes use shared platform services: HTTPS for secrets, OpenTelemetry/TLS for monitoring"]
+    direction LR
+    L1["Existing"]
+    L2["Existing, changed"]
+    L3["New recommendation"]
+    L4["Dotted: asynchronous"]
+    L1 ~~~ L2 ~~~ L3 ~~~ L4
+  end
+  BK ~~~ LEGEND
+
+  classDef existing fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+  classDef changed fill:#fef3c7,stroke:#b45309,color:#0f172a
+  classDef new fill:#dcfce7,stroke:#15803d,color:#0f172a
+  classDef external fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef inactive fill:#ffffff,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+  class GIT,L1 existing
+  class CIT,ADM,WRK,SCR,CI,STORES,L2 changed
+  class POL,REG,STAGE,CD,CDN,LB,IAP,AIG,PG,OBJ,KMS,OBS,BK,L3 new
+  class DEV,BRO,STF external
+  class L4 inactive

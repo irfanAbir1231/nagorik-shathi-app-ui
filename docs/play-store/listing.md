@@ -8,17 +8,17 @@ Copy into Play Console after checking every statement against the live app.
 |---|---|---|
 | App icon, 512×512 | `icon-512.png` | Ready |
 | Feature graphic, 1024×500 | `feature-graphic-1024x500.png` | Ready |
-| Phone screenshots (1200x2400) | `screenshots/1-home.png` to `screenshots/5-sign-in.png` | Taken from the release app with the demo reviewer account; retake after data or design changes |
+| Phone screenshots (1200x2400) | `screenshots/1-home.png` to `screenshots/5-sign-in.png` | Taken from a profile build of version 1.0.3 with the local demo account (sample data); retake after data or design changes |
 
 ## Store listing: Bangla (bn-BD)
 
-**App name** (30 characters max): সেবার জানালা
+**App name** (30 characters max): নাগরিক সাথী
 
 **Short description** (80 max): কোন সহায়তা পেতে পারেন, কী কাগজ লাগবে — বাংলায় সহজে জানুন।
 
 **Full description:**
 
-সেবার জানালা আপনাকে সেই সহায়তা কর্মসূচিগুলো খুঁজে দেয় যেগুলো আপনি পেতে পারেন।
+নাগরিক সাথী আপনাকে সেই সহায়তা কর্মসূচিগুলো খুঁজে দেয় যেগুলো আপনি পেতে পারেন।
 
 • ভাতা, শিক্ষা, স্বাস্থ্য, কৃষি, প্রশিক্ষণসহ নানা কর্মসূচি দেখুন
 • আপনি যোগ্য হতে পারেন কি না, তার একটি ধারণা পান
@@ -27,7 +27,7 @@ Copy into Play Console after checking every statement against the live app.
 • কর্মসূচি সংরক্ষণ করুন এবং আবেদনের ধাপগুলো মনে রাখুন
 • বাংলা ও ইংরেজি, বড় লেখার সুবিধাসহ
 
-গুরুত্বপূর্ণ: সেবার জানালা সরকারি অ্যাপ নয় এবং কোনো সরকারি সংস্থার প্রতিনিধিত্ব করে না। প্রতিটি কর্মসূচির পাতায় সংশ্লিষ্ট অফিস বা সরকারি ওয়েবসাইটের তথ্য দেওয়া থাকে; আবেদনের আগে সেখান থেকে যাচাই করুন। যোগ্যতার ফলাফল একটি নির্দেশনা, চূড়ান্ত সিদ্ধান্ত নয়। সহায়ক আপনার প্রশ্ন বুঝতে কৃত্রিম বুদ্ধিমত্তা ব্যবহার করে এবং ভুল করতে পারে।
+গুরুত্বপূর্ণ: নাগরিক সাথী সরকারি অ্যাপ নয় এবং কোনো সরকারি সংস্থার প্রতিনিধিত্ব করে না। প্রতিটি কর্মসূচির পাতায় সংশ্লিষ্ট অফিস বা সরকারি ওয়েবসাইটের তথ্য দেওয়া থাকে; আবেদনের আগে সেখান থেকে যাচাই করুন। যোগ্যতার ফলাফল একটি নির্দেশনা, চূড়ান্ত সিদ্ধান্ত নয়। সহায়ক আপনার প্রশ্ন বুঝতে কৃত্রিম বুদ্ধিমত্তা ব্যবহার করে এবং ভুল করতে পারে।
 
 তথ্যের উৎস:
 https://dss.gov.bd
@@ -43,13 +43,13 @@ https://socialprotection.gov.bd
 
 ## Store listing: English (en-US)
 
-**App name:** Shebar Janala
+**App name:** Nagorik Shathi
 
 **Short description:** Find support programmes you may qualify for, and the papers you need.
 
 **Full description:**
 
-Shebar Janala helps you find support programmes you may qualify for.
+Nagorik Shathi helps you find support programmes you may qualify for.
 
 • Browse allowances, education, health, farming, training and more
 • See whether you may be eligible
@@ -58,7 +58,7 @@ Shebar Janala helps you find support programmes you may qualify for.
 • Save programmes and keep track of application steps
 • Bangla and English, with larger text sizes
 
-Important: Shebar Janala is not a government app and does not represent any government body. Each programme page shows the office or official website concerned; confirm there before you apply. Eligibility results are a guide, not a decision. The assistant uses AI to understand your questions and can make mistakes.
+Important: Nagorik Shathi is not a government app and does not represent any government body. Each programme page shows the office or official website concerned; confirm there before you apply. Eligibility results are a guide, not a decision. The assistant uses AI to understand your questions and can make mistakes.
 
 Sources:
 https://dss.gov.bd

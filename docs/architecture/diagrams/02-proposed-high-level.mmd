@@ -1,0 +1,77 @@
+%%{init: {"theme":"base","look":"classic","layout":"dagre","fontFamily":"Arial, Helvetica, sans-serif","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","fontSize":"15px","lineColor":"#475569","primaryTextColor":"#0f172a","clusterBkg":"#f8fafc","clusterBorder":"#94a3b8","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"basis","nodeSpacing":40,"rankSpacing":55,"htmlLabels":true}}}%%
+flowchart TB
+  subgraph CLIENTS["External clients"]
+    direction LR
+    APP["Flutter app"]
+    WEB["Citizen browser"]
+    STAFF["Staff browser"]
+  end
+
+  subgraph INGRESS["Public ingress"]
+    direction LR
+    GW["WAF, CDN and<br/>API gateway / reverse proxy"]
+    IAP["Admin access proxy<br/>identity check and MFA"]
+  end
+
+  subgraph CORE["Core modular monolith: one codebase, three separate runtimes"]
+    direction LR
+    CIT["Citizen runtime<br/>Next.js pages and API<br/>rules and AI orchestration"]
+    ADM["Admin runtime<br/>Next.js admin pages and API<br/>review and approval"]
+    WRK["Worker runtime<br/>ingestion API, schedules,<br/>indexing, notifications"]
+  end
+
+  POL{{"Access rules: each runtime reaches only its allowed targets<br/>SQL: all three. Files: admin and worker. AI and other services: citizen and worker"}}
+
+  subgraph AIZ["AI subsystem"]
+    AIG["AI Gateway<br/>model policy, redaction check,<br/>quotas; no database access"]
+  end
+  subgraph DATA["Private data services"]
+    direction LR
+    PG[("PostgreSQL<br/>separate schemas and roles<br/>includes job queue and pgvector")]
+    OBJ[("Private object storage<br/>raw evidence, files,<br/>audit copies")]
+  end
+  subgraph SCR["Scraper subsystem"]
+    SW["Scraper workers<br/>site connectors, fetch, extract<br/>no database access"]
+  end
+
+  subgraph EXT["External services"]
+    direction LR
+    OTHER["Sign-in, SMS<br/>and map providers"]
+    MODEL["AI providers<br/>semantic, LLM, embeddings, speech"]
+    GOV["Government websites"]
+  end
+
+  APP -->|"HTTPS/REST"| GW
+  WEB -->|"HTTPS"| GW
+  STAFF -->|"HTTPS"| IAP
+  GW -->|"HTTPS"| CIT
+  IAP -->|"HTTPS"| ADM
+  CIT & ADM & WRK --- POL
+  POL -->|"SQL/TLS"| PG
+  POL -->|"HTTPS"| OBJ
+  POL -->|"REST/mTLS"| AIG
+  SW -->|"REST/mTLS<br/>lease task, submit result"| WRK
+  SW -->|"HTTPS, one-time upload"| OBJ
+  POL -->|"HTTPS, allow-list"| OTHER
+  AIG -->|"HTTPS, allow-list"| MODEL
+  SW -->|"HTTPS, allow-list"| GOV
+
+  subgraph LEGEND["Legend. Solid lines are synchronous; queued work runs inside the worker runtime"]
+    direction LR
+    L1["Kept"]
+    L2["Existing code, changed"]
+    L3["New recommendation"]
+    L4["External party"]
+    L1 ~~~ L2 ~~~ L3 ~~~ L4
+  end
+  EXT ~~~ LEGEND
+
+  classDef existing fill:#dbeafe,stroke:#1d4ed8,color:#0f172a
+  classDef changed fill:#fef3c7,stroke:#b45309,color:#0f172a
+  classDef new fill:#dcfce7,stroke:#15803d,color:#0f172a
+  classDef external fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef inactive fill:#ffffff,stroke:#94a3b8,color:#475569,stroke-dasharray:5 4
+  class APP,L1 existing
+  class CIT,ADM,WRK,SW,L2 changed
+  class POL,GW,IAP,AIG,PG,OBJ,L3 new
+  class WEB,STAFF,OTHER,MODEL,GOV,L4 external

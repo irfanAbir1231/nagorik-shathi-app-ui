@@ -85,14 +85,14 @@ const demoAccounts = <DemoAccount>[
   ),
   DemoAccount(
     role: Bilingual('Moderator', 'মডারেটর'),
-    name: 'Shebar Janala Moderator',
+    name: 'Nagorik Shathi Moderator',
     phone: '01612345678',
     pin: '4321',
     detail: Bilingual('Can triage content, cannot publish.', 'বিষয়বস্তু যাচাই করতে পারেন, প্রকাশ নয়।'),
   ),
   DemoAccount(
     role: Bilingual('Administrator', 'প্রশাসক'),
-    name: 'Shebar Janala Administrator',
+    name: 'Nagorik Shathi Administrator',
     phone: '01512345678',
     pin: '4321',
     detail: Bilingual('Can verify records and manage the platform.', 'তথ্য যাচাই ও প্ল্যাটফর্ম পরিচালনা করতে পারেন।'),

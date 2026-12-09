@@ -1,0 +1,17 @@
+%%{init: {"theme":"base","look":"classic","fontFamily":"Arial, Helvetica, sans-serif","themeVariables":{"fontFamily":"Arial, Helvetica, sans-serif","primaryColor":"#dbeafe","primaryBorderColor":"#1d4ed8","lineColor":"#475569"}}}%%
+erDiagram
+  organizations ||--o{ opportunities : runs
+  opportunities ||--o{ eligibility_rules : has
+  opportunities ||--o{ required_documents : needs
+  opportunities |o--o{ documents : describes
+  documents ||--o{ document_chunks : splits_into
+  opportunities ||--o{ eligibility_evaluations : evaluated_in
+  users |o--o{ eligibility_evaluations : receives
+  users ||--o| user_profiles : has
+  users ||--o{ conversations : owns
+  conversations ||--o{ messages : contains
+  organizations |o--o{ service_sources : linked_to
+  service_sources |o--o{ source_snapshots : records
+  service_sources |o--o{ service_candidates : produces
+  opportunities |o--o| service_candidates : published_from
+  opportunities |o--o{ service_candidates : changed_by

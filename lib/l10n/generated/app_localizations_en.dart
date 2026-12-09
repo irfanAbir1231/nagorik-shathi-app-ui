@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Shebar Janala';
+  String get appName => 'Nagorik Shathi';
 
   @override
   String get signInTitle => 'Sign in';
@@ -891,11 +891,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helplineBody => 'Ask about any government service by phone';
 
   @override
-  String get aboutApp => 'About Shebar Janala';
+  String get aboutApp => 'About Nagorik Shathi';
 
   @override
   String get aboutBody =>
-      'Shebar Janala helps you find government programmes you may qualify for, learn what documents to bring, and keep track of your applications.\n\nEligibility results are a guide, not a decision. The office that runs a programme makes the final decision, so always confirm with them before you apply.\n\nShebar Janala is not a government app and does not represent any government body. Check each programme with the official website or office shown on its page.';
+      'Nagorik Shathi helps you find government programmes you may qualify for, learn what documents to bring, and keep track of your applications.\n\nEligibility results are a guide, not a decision. The office that runs a programme makes the final decision, so always confirm with them before you apply.\n\nNagorik Shathi is not a government app and does not represent any government body. Check each programme with the official website or office shown on its page.';
 
   @override
   String get signOutConfirmTitle => 'Sign out?';

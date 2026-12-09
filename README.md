@@ -1,4 +1,4 @@
-# Shebar Janala — mobile app (Flutter)
+# Nagorik Shathi — mobile app (Flutter)
 
 Citizen app for the Shebar Janala backend (`/api/v1/*`, Next.js). See the backend repo's
 `docs/technical/Flutter-Mobile-App-Implementation-Guideline.md` for the full plan.

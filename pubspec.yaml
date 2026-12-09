@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.2+3
+version: 1.0.4+5
 
 environment:
   sdk: ^3.13.5
@@ -72,6 +72,7 @@ flutter:
 
   assets:
     - assets/google/g_logo.png
+    - assets/brand/logo_mark.png
 
   # Hind Siliguri (SIL Open Font License, see assets/fonts/hind_siliguri/OFL.txt).
   # Bundled rather than fetched so Bangla renders the same offline and on every phone.

@@ -357,8 +357,8 @@ class _OtpBoxesState extends State<OtpBoxes> {
   }
 }
 
-/// The app's mark: a gold rounded square holding a window, for "Shebar Janala"
-/// (window to services).
+/// The app's mark: the open-door logo on a white rounded square, for
+/// "Nagorik Shathi". Matches the launcher icon and the launch screen.
 class AppMark extends StatelessWidget {
   const AppMark({super.key, this.size = 64});
   final double size;
@@ -368,12 +368,13 @@ class AppMark extends StatelessWidget {
         child: Container(
           width: size,
           height: size,
+          padding: EdgeInsets.all(size * 0.15),
           decoration: BoxDecoration(
-            color: AppColors.sun,
+            color: Colors.white,
             borderRadius: BorderRadius.circular(size * 0.3),
             boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 12, offset: const Offset(0, 4))],
           ),
-          child: Icon(Icons.window_rounded, size: size * 0.55, color: AppColors.ink),
+          child: Image.asset('assets/brand/logo_mark.png', fit: BoxFit.contain, filterQuality: FilterQuality.medium),
         ),
       );
 }

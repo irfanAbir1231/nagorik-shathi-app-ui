@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_result.dart';
 import '../../../core/network/cached.dart';
 import '../../../core/providers.dart';
+import '../../auth/application/auth_controller.dart';
 import '../domain/saved.dart';
 
 /// The citizen's saved programmes. Changes show immediately and are rolled back
@@ -14,6 +15,9 @@ class SavedController extends AsyncNotifier<List<SavedItem>> {
   /// Opens from the phone's copy when there is one, refreshed behind it.
   @override
   FutureOr<List<SavedItem>> build() {
+    // Rebuild when the signed-in account changes, so nobody inherits the
+    // previous person's saved list.
+    ref.watch(authControllerProvider.select((a) => a.value?.id));
     final repo = ref.read(savedRepositoryProvider);
     return cachedFirst(
       ref,

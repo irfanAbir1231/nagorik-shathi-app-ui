@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "Shebar Janala",
+  "appName": "Nagorik Shathi",
   "signInTitle": "Sign in",
   "phoneLabel": "Mobile number",
   "phoneHint": "01XXXXXXXXX",
@@ -432,8 +432,8 @@
   "helpSection": "Help",
   "helpline": "Government helpline 333",
   "helplineBody": "Ask about any government service by phone",
-  "aboutApp": "About Shebar Janala",
-  "aboutBody": "Shebar Janala helps you find government programmes you may qualify for, learn what documents to bring, and keep track of your applications.\n\nEligibility results are a guide, not a decision. The office that runs a programme makes the final decision, so always confirm with them before you apply.\n\nShebar Janala is not a government app and does not represent any government body. Check each programme with the official website or office shown on its page.",
+  "aboutApp": "About Nagorik Shathi",
+  "aboutBody": "Nagorik Shathi helps you find government programmes you may qualify for, learn what documents to bring, and keep track of your applications.\n\nEligibility results are a guide, not a decision. The office that runs a programme makes the final decision, so always confirm with them before you apply.\n\nNagorik Shathi is not a government app and does not represent any government body. Check each programme with the official website or office shown on its page.",
   "signOutConfirmTitle": "Sign out?",
   "signOutConfirmBody": "You will need your mobile number and PIN to sign in again.",
   "cancel": "Cancel",
