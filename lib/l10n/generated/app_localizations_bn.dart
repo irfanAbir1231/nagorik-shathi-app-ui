@@ -1056,4 +1056,196 @@ class AppLocalizationsBn extends AppLocalizations {
   String chatFoundMany(String count) {
     return 'আপনার জন্য $countটি সেবা পেয়েছি। সেগুলো হলো:';
   }
+
+  @override
+  String get documentsSection => 'ডকুমেন্ট';
+
+  @override
+  String get nidTitle => 'জাতীয় পরিচয়পত্র (NID)';
+
+  @override
+  String get nidRowSubtitle => 'NID কার্ড স্ক্যান করে আপনার তথ্য পূরণ করুন';
+
+  @override
+  String get nidIntro =>
+      'আপনার জাতীয় পরিচয়পত্রের দুই পাশের পরিষ্কার ছবি তুলুন। আমরা কার্ডের তথ্য পড়ে জাতীয় পরিচয়পত্র সেবার সাথে মিলিয়ে দেখব।';
+
+  @override
+  String get nidFront => 'সামনের দিক';
+
+  @override
+  String get nidBack => 'পেছনের দিক';
+
+  @override
+  String get nidAddPhoto => 'ছবি যোগ করুন';
+
+  @override
+  String get nidChange => 'বদলান';
+
+  @override
+  String get nidTakePhoto => 'ছবি তুলুন';
+
+  @override
+  String get nidChoosePhoto => 'গ্যালারি থেকে নিন';
+
+  @override
+  String get nidTips =>
+      'কার্ডটি সাদামাটা, গাঢ় রঙের কিছুর ওপর রাখুন। আলোর ঝলক এড়িয়ে চলুন এবং চারটি কোণই ফ্রেমে রাখুন।';
+
+  @override
+  String get nidExtract => 'তথ্য বের করুন';
+
+  @override
+  String get nidNeedFront => 'আগে সামনের দিকের ছবি যোগ করুন।';
+
+  @override
+  String get nidStepReading => 'কার্ড পড়া হচ্ছে';
+
+  @override
+  String get nidStepConnecting => 'NID সেবার সাথে সংযোগ করা হচ্ছে';
+
+  @override
+  String get nidStepLookup => 'আপনার তথ্য খোঁজা হচ্ছে';
+
+  @override
+  String get nidNotFoundTitle => 'তথ্য পাওয়া যায়নি';
+
+  @override
+  String get nidNotFoundBody =>
+      'বাংলাদেশের জাতীয় পরিচয়পত্র সেবায় পৌঁছানো যায়নি। এই সেবা শুধু বাংলাদেশের নেটওয়ার্কের ভেতর থেকে পাওয়া যায়, আর এই ফোনটি তার বাইরে থেকে যুক্ত। বাংলাদেশে থাকা অবস্থায় আবার চেষ্টা করুন।';
+
+  @override
+  String get nidTryAgain => 'আবার চেষ্টা করুন';
+
+  @override
+  String get nidSaveToVault => 'ভল্টে একটি কপি রাখুন';
+
+  @override
+  String get nidSavedToVault => 'আপনার ভল্টে রাখা হয়েছে।';
+
+  @override
+  String get nidFrontDocName => 'জাতীয় পরিচয়পত্র (সামনে)';
+
+  @override
+  String get nidBackDocName => 'জাতীয় পরিচয়পত্র (পেছনে)';
+
+  @override
+  String get nidPrivacy =>
+      'কার্ডের ছবি এই ফোনেই থাকে। আপনি ভল্টে না রাখলে এগুলো আপলোড বা সংরক্ষণ করা হয় না।';
+
+  @override
+  String get done => 'শেষ';
+
+  @override
+  String get vaultTitle => 'ডকুমেন্ট ভল্ট';
+
+  @override
+  String get vaultRowSubtitle => 'আপনার জরুরি কাগজপত্র নিরাপদে রাখুন';
+
+  @override
+  String get vaultPoweredBy => 'পরিচালনায়';
+
+  @override
+  String get vaultCompany => 'TechnoNext Limited';
+
+  @override
+  String get vaultSecureTitle => 'নিরাপদ ডকুমেন্ট সংরক্ষণ';
+
+  @override
+  String get vaultSecureBody =>
+      'প্রতিটি ডকুমেন্ট সংরক্ষণের আগে AES-256 দিয়ে এনক্রিপ্ট করা হয়। শুধু আপনি, আপনার নিজের অ্যাকাউন্ট থেকে, এটি খুলতে পারবেন।';
+
+  @override
+  String get vaultBadgeEncrypted => 'AES-256 এনক্রিপ্টেড';
+
+  @override
+  String get vaultBadgePrivate => 'শুধু আপনি';
+
+  @override
+  String get vaultYourDocuments => 'আপনার ডকুমেন্ট';
+
+  @override
+  String get vaultEmptyTitle => 'আপনার ভল্ট খালি';
+
+  @override
+  String get vaultEmptyBody =>
+      'আপনার NID, জন্ম নিবন্ধন, সনদপত্র ও অন্যান্য কাগজ যোগ করুন, যাতে সবসময় সাথে থাকে।';
+
+  @override
+  String get vaultAdd => 'ডকুমেন্ট যোগ করুন';
+
+  @override
+  String get vaultFromCamera => 'ছবি তুলুন';
+
+  @override
+  String get vaultFromGallery => 'ছবি বেছে নিন';
+
+  @override
+  String get vaultFromFiles => 'PDF বেছে নিন';
+
+  @override
+  String get vaultNameLabel => 'ডকুমেন্টের নাম';
+
+  @override
+  String get vaultCategoryLabel => 'ধরন';
+
+  @override
+  String get vaultCatNid => 'জাতীয় পরিচয়পত্র';
+
+  @override
+  String get vaultCatBirth => 'জন্ম নিবন্ধন';
+
+  @override
+  String get vaultCatEducation => 'শিক্ষা';
+
+  @override
+  String get vaultCatMedical => 'চিকিৎসা';
+
+  @override
+  String get vaultCatLand => 'জমি ও সম্পত্তি';
+
+  @override
+  String get vaultCatOther => 'অন্যান্য';
+
+  @override
+  String get vaultSave => 'সংরক্ষণ করুন';
+
+  @override
+  String get vaultEncrypting => 'এনক্রিপ্ট করে সংরক্ষণ করা হচ্ছে…';
+
+  @override
+  String get vaultSaved => 'ডকুমেন্ট নিরাপদে সংরক্ষিত হয়েছে।';
+
+  @override
+  String get vaultRename => 'নাম বদলান';
+
+  @override
+  String get vaultDelete => 'মুছে ফেলুন';
+
+  @override
+  String get vaultDeleteTitle => 'ডকুমেন্টটি মুছে ফেলবেন?';
+
+  @override
+  String get vaultDeleteBody =>
+      'এটি আপনার ভল্ট থেকে সরিয়ে ফেলা হবে। পরে আর ফেরত আনা যাবে না।';
+
+  @override
+  String get vaultDeleted => 'ডকুমেন্ট মুছে ফেলা হয়েছে।';
+
+  @override
+  String vaultTooLarge(String size) {
+    return 'ফাইলটি অনেক বড়। সর্বোচ্চ $size MB রাখা যায়।';
+  }
+
+  @override
+  String get vaultUnsupported => 'ভল্টে শুধু ছবি ও PDF ফাইল রাখা যায়।';
+
+  @override
+  String get vaultFailed => 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+
+  @override
+  String get vaultOpenFailed => 'ডকুমেন্টটি খোলা যায়নি।';
+
+  @override
+  String get vaultOpening => 'খোলা হচ্ছে…';
 }

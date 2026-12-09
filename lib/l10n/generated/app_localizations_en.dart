@@ -1055,4 +1055,197 @@ class AppLocalizationsEn extends AppLocalizations {
   String chatFoundMany(String count) {
     return 'I found $count services for you. They are:';
   }
+
+  @override
+  String get documentsSection => 'Documents';
+
+  @override
+  String get nidTitle => 'National ID (NID)';
+
+  @override
+  String get nidRowSubtitle => 'Scan your NID card to fill in your details';
+
+  @override
+  String get nidIntro =>
+      'Take clear photos of both sides of your National ID card. We read the details on the card and check them with the national ID service.';
+
+  @override
+  String get nidFront => 'Front side';
+
+  @override
+  String get nidBack => 'Back side';
+
+  @override
+  String get nidAddPhoto => 'Add photo';
+
+  @override
+  String get nidChange => 'Change';
+
+  @override
+  String get nidTakePhoto => 'Take a photo';
+
+  @override
+  String get nidChoosePhoto => 'Choose from gallery';
+
+  @override
+  String get nidTips =>
+      'Lay the card on a plain, dark surface. Avoid glare and keep all four corners in the frame.';
+
+  @override
+  String get nidExtract => 'Extract details';
+
+  @override
+  String get nidNeedFront => 'Add a photo of the front side first.';
+
+  @override
+  String get nidStepReading => 'Reading the card';
+
+  @override
+  String get nidStepConnecting => 'Connecting to the NID service';
+
+  @override
+  String get nidStepLookup => 'Looking up your record';
+
+  @override
+  String get nidNotFoundTitle => 'Data not found';
+
+  @override
+  String get nidNotFoundBody =>
+      'We could not reach Bangladesh\'s national ID service. It is only available inside the Bangladesh network, and this phone is connected from outside it. Please try again when you are in Bangladesh.';
+
+  @override
+  String get nidTryAgain => 'Try again';
+
+  @override
+  String get nidSaveToVault => 'Keep a copy in the Vault';
+
+  @override
+  String get nidSavedToVault => 'Saved to your Vault.';
+
+  @override
+  String get nidFrontDocName => 'National ID (front)';
+
+  @override
+  String get nidBackDocName => 'National ID (back)';
+
+  @override
+  String get nidPrivacy =>
+      'Your card photos stay on this phone. They are not uploaded or kept unless you save them to your Vault.';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get vaultTitle => 'Document Vault';
+
+  @override
+  String get vaultRowSubtitle => 'Keep your important documents safe';
+
+  @override
+  String get vaultPoweredBy => 'Powered by';
+
+  @override
+  String get vaultCompany => 'TechnoNext Limited';
+
+  @override
+  String get vaultSecureTitle => 'Secure document storage';
+
+  @override
+  String get vaultSecureBody =>
+      'Every document is encrypted with AES-256 before it is saved. Only you can open it, from your own account.';
+
+  @override
+  String get vaultBadgeEncrypted => 'AES-256 encrypted';
+
+  @override
+  String get vaultBadgePrivate => 'Only you';
+
+  @override
+  String get vaultYourDocuments => 'Your documents';
+
+  @override
+  String get vaultEmptyTitle => 'Your vault is empty';
+
+  @override
+  String get vaultEmptyBody =>
+      'Add your NID, birth certificate, certificates and other papers so you always have them with you.';
+
+  @override
+  String get vaultAdd => 'Add document';
+
+  @override
+  String get vaultFromCamera => 'Take a photo';
+
+  @override
+  String get vaultFromGallery => 'Choose a photo';
+
+  @override
+  String get vaultFromFiles => 'Choose a PDF';
+
+  @override
+  String get vaultNameLabel => 'Document name';
+
+  @override
+  String get vaultCategoryLabel => 'Type';
+
+  @override
+  String get vaultCatNid => 'National ID';
+
+  @override
+  String get vaultCatBirth => 'Birth certificate';
+
+  @override
+  String get vaultCatEducation => 'Education';
+
+  @override
+  String get vaultCatMedical => 'Medical';
+
+  @override
+  String get vaultCatLand => 'Land and property';
+
+  @override
+  String get vaultCatOther => 'Other';
+
+  @override
+  String get vaultSave => 'Save';
+
+  @override
+  String get vaultEncrypting => 'Encrypting and saving…';
+
+  @override
+  String get vaultSaved => 'Document saved securely.';
+
+  @override
+  String get vaultRename => 'Rename';
+
+  @override
+  String get vaultDelete => 'Delete';
+
+  @override
+  String get vaultDeleteTitle => 'Delete this document?';
+
+  @override
+  String get vaultDeleteBody =>
+      'It will be removed from your vault. This cannot be undone.';
+
+  @override
+  String get vaultDeleted => 'Document deleted.';
+
+  @override
+  String vaultTooLarge(String size) {
+    return 'This file is too large. The limit is $size MB.';
+  }
+
+  @override
+  String get vaultUnsupported =>
+      'Only photos and PDF files can be kept in the vault.';
+
+  @override
+  String get vaultFailed => 'Something went wrong. Please try again.';
+
+  @override
+  String get vaultOpenFailed => 'This document could not be opened.';
+
+  @override
+  String get vaultOpening => 'Decrypting…';
 }

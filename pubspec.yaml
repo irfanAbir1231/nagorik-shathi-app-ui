@@ -49,7 +49,10 @@ dependencies:
   flutter_native_splash: ^2.4.8
   google_sign_in: ^7.2.0
   audioplayers: ^6.8.1
-
+  image_picker: ^1.2.4
+  file_picker: ^13.6.0
+  cryptography: ^2.9.0
+  pdfx: ^2.11.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -73,6 +76,7 @@ flutter:
   assets:
     - assets/google/g_logo.png
     - assets/brand/logo_mark.png
+    - assets/brand/technonext_logo.png
 
   # Hind Siliguri (SIL Open Font License, see assets/fonts/hind_siliguri/OFL.txt).
   # Bundled rather than fetched so Bangla renders the same offline and on every phone.

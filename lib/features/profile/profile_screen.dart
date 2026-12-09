@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../app/router.dart' show Routes;
 import '../../core/config.dart';
 import '../../core/i18n/error_text.dart';
 import '../../core/network/api_result.dart';
@@ -14,6 +15,8 @@ import '../auth/presentation/auth_widgets.dart' show AppMark, LanguageSwitch;
 import '../home/application/home_providers.dart' show nextTask;
 import '../plans/application/plan_controller.dart';
 import '../saved/application/saved_controller.dart';
+import '../vault/application/vault_controller.dart';
+import '../vault/presentation/vault_widgets.dart' show TechnoNextLogo;
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -43,6 +46,7 @@ class ProfileScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final auth = ref.read(authControllerProvider.notifier);
+    final vault = ref.read(vaultStoreProvider);
     final needsPassword = ref.read(authControllerProvider).value?.signInMethod == 'email';
     var password = '';
     final ok = await showDialog<bool>(
@@ -76,6 +80,8 @@ class ProfileScreen extends ConsumerWidget {
     );
     if (ok != true) return;
     final result = await auth.deleteAccount(password: needsPassword ? password : null);
+    // The vault is on this phone only: it goes with the account.
+    if (result is Ok<void>) await vault?.destroy().catchError((Object _) {});
     // On success the router leaves this screen; the message follows it.
     messenger.showSnackBar(SnackBar(
       content: Text(switch (result) {
@@ -186,6 +192,35 @@ class ProfileScreen extends ConsumerWidget {
                   count: finished,
                   label: l.statusCompleted,
                   onTap: () => context.go('/my-list?tab=plans'),
+                ),
+              ]),
+            ),
+          ),
+          SectionHeader(title: l.documentsSection, icon: Icons.folder_shared_rounded),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Card(
+              clipBehavior: Clip.antiAlias,
+              child: Column(children: [
+                _Row(
+                  icon: Icons.badge_rounded,
+                  title: l.nidTitle,
+                  subtitle: l.nidRowSubtitle,
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(Routes.nid),
+                ),
+                const Divider(indent: 16, endIndent: 16),
+                _Row(
+                  icon: Icons.lock_rounded,
+                  iconColor: const Color(0xFFE8590C),
+                  title: l.vaultTitle,
+                  subtitle: '${l.vaultRowSubtitle}\n${l.vaultPoweredBy} ${l.vaultCompany}',
+                  trailing: const Row(mainAxisSize: MainAxisSize.min, children: [
+                    TechnoNextLogo(size: 26),
+                    SizedBox(width: 4),
+                    Icon(Icons.chevron_right_rounded),
+                  ]),
+                  onTap: () => context.push(Routes.vault),
                 ),
               ]),
             ),

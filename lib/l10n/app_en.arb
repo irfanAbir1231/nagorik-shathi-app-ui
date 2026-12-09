@@ -455,9 +455,24 @@
   "accountDeleted": "Your account was deleted.",
   "readAloudFailed": "Could not read this aloud. Please try again.",
   "spokenProgrammeCount": "{count, select, 1{I have got one programme for you. It is:} other{I have got {count} programmes for you. They are:}}",
-  "@spokenProgrammeCount": {"placeholders": {"count": {"type": "String"}}},
+  "@spokenProgrammeCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "spokenProgramme": "{position, select, 1{First} 2{Second} 3{Third} 4{Fourth} 5{Fifth} other{Next}}, {title}.",
-  "@spokenProgramme": {"placeholders": {"position": {"type": "String"}, "title": {"type": "String"}}},
+  "@spokenProgramme": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "phoneOrEmailLabel": "Mobile number or email",
   "pinOrPasswordLabel": "PIN or password",
   "signInEitherSubtitle": "Sign in with your mobile number or email.",
@@ -476,10 +491,96 @@
   "errCredentials": "Wrong email or password.",
   "deletePasswordLabel": "Your password",
   "checkEmailBody": "We sent a link to {email}. Open it, then sign in. Check the spam folder too.",
-  "@checkEmailBody": {"placeholders": {"email": {"type": "String"}}},
+  "@checkEmailBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "resetEmailSent": "If {email} has an account, a reset link is on its way.",
-  "@resetEmailSent": {"placeholders": {"email": {"type": "String"}}},
+  "@resetEmailSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "chatFoundOne": "I found 1 service for you. It is:",
   "chatFoundMany": "I found {count} services for you. They are:",
-  "@chatFoundMany": {"placeholders": {"count": {"type": "String"}}}
+  "@chatFoundMany": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "documentsSection": "Documents",
+  "nidTitle": "National ID (NID)",
+  "nidRowSubtitle": "Scan your NID card to fill in your details",
+  "nidIntro": "Take clear photos of both sides of your National ID card. We read the details on the card and check them with the national ID service.",
+  "nidFront": "Front side",
+  "nidBack": "Back side",
+  "nidAddPhoto": "Add photo",
+  "nidChange": "Change",
+  "nidTakePhoto": "Take a photo",
+  "nidChoosePhoto": "Choose from gallery",
+  "nidTips": "Lay the card on a plain, dark surface. Avoid glare and keep all four corners in the frame.",
+  "nidExtract": "Extract details",
+  "nidNeedFront": "Add a photo of the front side first.",
+  "nidStepReading": "Reading the card",
+  "nidStepConnecting": "Connecting to the NID service",
+  "nidStepLookup": "Looking up your record",
+  "nidNotFoundTitle": "Data not found",
+  "nidNotFoundBody": "We could not reach Bangladesh's national ID service. It is only available inside the Bangladesh network, and this phone is connected from outside it. Please try again when you are in Bangladesh.",
+  "nidTryAgain": "Try again",
+  "nidSaveToVault": "Keep a copy in the Vault",
+  "nidSavedToVault": "Saved to your Vault.",
+  "nidFrontDocName": "National ID (front)",
+  "nidBackDocName": "National ID (back)",
+  "nidPrivacy": "Your card photos stay on this phone. They are not uploaded or kept unless you save them to your Vault.",
+  "done": "Done",
+  "vaultTitle": "Document Vault",
+  "vaultRowSubtitle": "Keep your important documents safe",
+  "vaultPoweredBy": "Powered by",
+  "vaultCompany": "TechnoNext Limited",
+  "vaultSecureTitle": "Secure document storage",
+  "vaultSecureBody": "Every document is encrypted with AES-256 before it is saved. Only you can open it, from your own account.",
+  "vaultBadgeEncrypted": "AES-256 encrypted",
+  "vaultBadgePrivate": "Only you",
+  "vaultYourDocuments": "Your documents",
+  "vaultEmptyTitle": "Your vault is empty",
+  "vaultEmptyBody": "Add your NID, birth certificate, certificates and other papers so you always have them with you.",
+  "vaultAdd": "Add document",
+  "vaultFromCamera": "Take a photo",
+  "vaultFromGallery": "Choose a photo",
+  "vaultFromFiles": "Choose a PDF",
+  "vaultNameLabel": "Document name",
+  "vaultCategoryLabel": "Type",
+  "vaultCatNid": "National ID",
+  "vaultCatBirth": "Birth certificate",
+  "vaultCatEducation": "Education",
+  "vaultCatMedical": "Medical",
+  "vaultCatLand": "Land and property",
+  "vaultCatOther": "Other",
+  "vaultSave": "Save",
+  "vaultEncrypting": "Encrypting and saving…",
+  "vaultSaved": "Document saved securely.",
+  "vaultRename": "Rename",
+  "vaultDelete": "Delete",
+  "vaultDeleteTitle": "Delete this document?",
+  "vaultDeleteBody": "It will be removed from your vault. This cannot be undone.",
+  "vaultDeleted": "Document deleted.",
+  "vaultTooLarge": "This file is too large. The limit is {size} MB.",
+  "@vaultTooLarge": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultUnsupported": "Only photos and PDF files can be kept in the vault.",
+  "vaultFailed": "Something went wrong. Please try again.",
+  "vaultOpenFailed": "This document could not be opened.",
+  "vaultOpening": "Decrypting…"
 }

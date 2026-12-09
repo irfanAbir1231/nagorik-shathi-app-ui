@@ -10,11 +10,13 @@ import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/otp_flow_screen.dart';
 import '../features/chat/presentation/chat_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/nid/presentation/nid_scan_screen.dart';
 import '../features/opportunities/presentation/opportunities_screen.dart';
 import '../features/opportunities/presentation/opportunity_detail_screen.dart';
 import '../features/plans/presentation/plan_detail_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/saved/presentation/my_list_screen.dart';
+import '../features/vault/presentation/vault_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 
 const _appChannel = MethodChannel('com.shebarjanala/app');
@@ -25,6 +27,8 @@ abstract final class Routes {
   static const chat = '/chat';
   static const myList = '/my-list';
   static const profile = '/profile';
+  static const nid = '/nid';
+  static const vault = '/vault';
   static const login = '/login';
   static const register = '/register';
   static const emailRegister = '/email-register';
@@ -110,6 +114,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) =>
             OpportunityDetailScreen(slug: state.pathParameters['slug']!),
       ),
+      GoRoute(path: Routes.nid, builder: (_, _) => const NidScanScreen()),
+      GoRoute(path: Routes.vault, builder: (_, _) => const VaultScreen()),
       GoRoute(
         path: '/plan/:id',
         builder: (_, state) =>

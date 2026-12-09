@@ -1897,6 +1897,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I found {count} services for you. They are:'**
   String chatFoundMany(String count);
+
+  /// No description provided for @documentsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get documentsSection;
+
+  /// No description provided for @nidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID (NID)'**
+  String get nidTitle;
+
+  /// No description provided for @nidRowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan your NID card to fill in your details'**
+  String get nidRowSubtitle;
+
+  /// No description provided for @nidIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Take clear photos of both sides of your National ID card. We read the details on the card and check them with the national ID service.'**
+  String get nidIntro;
+
+  /// No description provided for @nidFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Front side'**
+  String get nidFront;
+
+  /// No description provided for @nidBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back side'**
+  String get nidBack;
+
+  /// No description provided for @nidAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get nidAddPhoto;
+
+  /// No description provided for @nidChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get nidChange;
+
+  /// No description provided for @nidTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get nidTakePhoto;
+
+  /// No description provided for @nidChoosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get nidChoosePhoto;
+
+  /// No description provided for @nidTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Lay the card on a plain, dark surface. Avoid glare and keep all four corners in the frame.'**
+  String get nidTips;
+
+  /// No description provided for @nidExtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract details'**
+  String get nidExtract;
+
+  /// No description provided for @nidNeedFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo of the front side first.'**
+  String get nidNeedFront;
+
+  /// No description provided for @nidStepReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the card'**
+  String get nidStepReading;
+
+  /// No description provided for @nidStepConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to the NID service'**
+  String get nidStepConnecting;
+
+  /// No description provided for @nidStepLookup.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up your record'**
+  String get nidStepLookup;
+
+  /// No description provided for @nidNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data not found'**
+  String get nidNotFoundTitle;
+
+  /// No description provided for @nidNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not reach Bangladesh\'s national ID service. It is only available inside the Bangladesh network, and this phone is connected from outside it. Please try again when you are in Bangladesh.'**
+  String get nidNotFoundBody;
+
+  /// No description provided for @nidTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get nidTryAgain;
+
+  /// No description provided for @nidSaveToVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a copy in the Vault'**
+  String get nidSaveToVault;
+
+  /// No description provided for @nidSavedToVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your Vault.'**
+  String get nidSavedToVault;
+
+  /// No description provided for @nidFrontDocName.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID (front)'**
+  String get nidFrontDocName;
+
+  /// No description provided for @nidBackDocName.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID (back)'**
+  String get nidBackDocName;
+
+  /// No description provided for @nidPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your card photos stay on this phone. They are not uploaded or kept unless you save them to your Vault.'**
+  String get nidPrivacy;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @vaultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Document Vault'**
+  String get vaultTitle;
+
+  /// No description provided for @vaultRowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your important documents safe'**
+  String get vaultRowSubtitle;
+
+  /// No description provided for @vaultPoweredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Powered by'**
+  String get vaultPoweredBy;
+
+  /// No description provided for @vaultCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'TechnoNext Limited'**
+  String get vaultCompany;
+
+  /// No description provided for @vaultSecureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure document storage'**
+  String get vaultSecureTitle;
+
+  /// No description provided for @vaultSecureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every document is encrypted with AES-256 before it is saved. Only you can open it, from your own account.'**
+  String get vaultSecureBody;
+
+  /// No description provided for @vaultBadgeEncrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'AES-256 encrypted'**
+  String get vaultBadgeEncrypted;
+
+  /// No description provided for @vaultBadgePrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you'**
+  String get vaultBadgePrivate;
+
+  /// No description provided for @vaultYourDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents'**
+  String get vaultYourDocuments;
+
+  /// No description provided for @vaultEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your vault is empty'**
+  String get vaultEmptyTitle;
+
+  /// No description provided for @vaultEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your NID, birth certificate, certificates and other papers so you always have them with you.'**
+  String get vaultEmptyBody;
+
+  /// No description provided for @vaultAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add document'**
+  String get vaultAdd;
+
+  /// No description provided for @vaultFromCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get vaultFromCamera;
+
+  /// No description provided for @vaultFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get vaultFromGallery;
+
+  /// No description provided for @vaultFromFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF'**
+  String get vaultFromFiles;
+
+  /// No description provided for @vaultNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Document name'**
+  String get vaultNameLabel;
+
+  /// No description provided for @vaultCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get vaultCategoryLabel;
+
+  /// No description provided for @vaultCatNid.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID'**
+  String get vaultCatNid;
+
+  /// No description provided for @vaultCatBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth certificate'**
+  String get vaultCatBirth;
+
+  /// No description provided for @vaultCatEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get vaultCatEducation;
+
+  /// No description provided for @vaultCatMedical.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical'**
+  String get vaultCatMedical;
+
+  /// No description provided for @vaultCatLand.
+  ///
+  /// In en, this message translates to:
+  /// **'Land and property'**
+  String get vaultCatLand;
+
+  /// No description provided for @vaultCatOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get vaultCatOther;
+
+  /// No description provided for @vaultSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get vaultSave;
+
+  /// No description provided for @vaultEncrypting.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypting and saving…'**
+  String get vaultEncrypting;
+
+  /// No description provided for @vaultSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Document saved securely.'**
+  String get vaultSaved;
+
+  /// No description provided for @vaultRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get vaultRename;
+
+  /// No description provided for @vaultDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get vaultDelete;
+
+  /// No description provided for @vaultDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this document?'**
+  String get vaultDeleteTitle;
+
+  /// No description provided for @vaultDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from your vault. This cannot be undone.'**
+  String get vaultDeleteBody;
+
+  /// No description provided for @vaultDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Document deleted.'**
+  String get vaultDeleted;
+
+  /// No description provided for @vaultTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large. The limit is {size} MB.'**
+  String vaultTooLarge(String size);
+
+  /// No description provided for @vaultUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Only photos and PDF files can be kept in the vault.'**
+  String get vaultUnsupported;
+
+  /// No description provided for @vaultFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get vaultFailed;
+
+  /// No description provided for @vaultOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This document could not be opened.'**
+  String get vaultOpenFailed;
+
+  /// No description provided for @vaultOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrypting…'**
+  String get vaultOpening;
 }
 
 class _AppLocalizationsDelegate

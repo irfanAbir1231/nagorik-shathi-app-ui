@@ -400,9 +400,24 @@
   "accountDeleted": "আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে।",
   "readAloudFailed": "পড়ে শোনানো যায়নি। আবার চেষ্টা করুন।",
   "spokenProgrammeCount": "{count, select, 1{আমি আপনার জন্য একটি কর্মসূচি পেয়েছি। সেটি হলো:} 2{আমি আপনার জন্য দুটি কর্মসূচি পেয়েছি। সেগুলো হলো:} 3{আমি আপনার জন্য তিনটি কর্মসূচি পেয়েছি। সেগুলো হলো:} 4{আমি আপনার জন্য চারটি কর্মসূচি পেয়েছি। সেগুলো হলো:} 5{আমি আপনার জন্য পাঁচটি কর্মসূচি পেয়েছি। সেগুলো হলো:} other{আমি আপনার জন্য {count}টি কর্মসূচি পেয়েছি। সেগুলো হলো:}}",
-  "@spokenProgrammeCount": {"placeholders": {"count": {"type": "String"}}},
+  "@spokenProgrammeCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "spokenProgramme": "{position, select, 1{প্রথমটি} 2{দ্বিতীয়টি} 3{তৃতীয়টি} 4{চতুর্থটি} 5{পঞ্চমটি} other{পরেরটি}}, {title}।",
-  "@spokenProgramme": {"placeholders": {"position": {"type": "String"}, "title": {"type": "String"}}},
+  "@spokenProgramme": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "phoneOrEmailLabel": "মোবাইল নম্বর বা ইমেইল",
   "pinOrPasswordLabel": "পিন বা পাসওয়ার্ড",
   "signInEitherSubtitle": "মোবাইল নম্বর বা ইমেইল দিয়ে সাইন ইন করুন।",
@@ -421,10 +436,96 @@
   "errCredentials": "ইমেইল বা পাসওয়ার্ড ভুল।",
   "deletePasswordLabel": "আপনার পাসওয়ার্ড",
   "checkEmailBody": "{email} ঠিকানায় একটি লিংক পাঠানো হয়েছে। লিংকটি খুলে সাইন ইন করুন। স্প্যাম ফোল্ডারও দেখুন।",
-  "@checkEmailBody": {"placeholders": {"email": {"type": "String"}}},
+  "@checkEmailBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "resetEmailSent": "{email} ঠিকানায় অ্যাকাউন্ট থাকলে পাসওয়ার্ড বদলের লিংক পাঠানো হচ্ছে।",
-  "@resetEmailSent": {"placeholders": {"email": {"type": "String"}}},
+  "@resetEmailSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "chatFoundOne": "আপনার জন্য ১টি সেবা পেয়েছি। সেটি হলো:",
   "chatFoundMany": "আপনার জন্য {count}টি সেবা পেয়েছি। সেগুলো হলো:",
-  "@chatFoundMany": {"placeholders": {"count": {"type": "String"}}}
+  "@chatFoundMany": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "documentsSection": "ডকুমেন্ট",
+  "nidTitle": "জাতীয় পরিচয়পত্র (NID)",
+  "nidRowSubtitle": "NID কার্ড স্ক্যান করে আপনার তথ্য পূরণ করুন",
+  "nidIntro": "আপনার জাতীয় পরিচয়পত্রের দুই পাশের পরিষ্কার ছবি তুলুন। আমরা কার্ডের তথ্য পড়ে জাতীয় পরিচয়পত্র সেবার সাথে মিলিয়ে দেখব।",
+  "nidFront": "সামনের দিক",
+  "nidBack": "পেছনের দিক",
+  "nidAddPhoto": "ছবি যোগ করুন",
+  "nidChange": "বদলান",
+  "nidTakePhoto": "ছবি তুলুন",
+  "nidChoosePhoto": "গ্যালারি থেকে নিন",
+  "nidTips": "কার্ডটি সাদামাটা, গাঢ় রঙের কিছুর ওপর রাখুন। আলোর ঝলক এড়িয়ে চলুন এবং চারটি কোণই ফ্রেমে রাখুন।",
+  "nidExtract": "তথ্য বের করুন",
+  "nidNeedFront": "আগে সামনের দিকের ছবি যোগ করুন।",
+  "nidStepReading": "কার্ড পড়া হচ্ছে",
+  "nidStepConnecting": "NID সেবার সাথে সংযোগ করা হচ্ছে",
+  "nidStepLookup": "আপনার তথ্য খোঁজা হচ্ছে",
+  "nidNotFoundTitle": "তথ্য পাওয়া যায়নি",
+  "nidNotFoundBody": "বাংলাদেশের জাতীয় পরিচয়পত্র সেবায় পৌঁছানো যায়নি। এই সেবা শুধু বাংলাদেশের নেটওয়ার্কের ভেতর থেকে পাওয়া যায়, আর এই ফোনটি তার বাইরে থেকে যুক্ত। বাংলাদেশে থাকা অবস্থায় আবার চেষ্টা করুন।",
+  "nidTryAgain": "আবার চেষ্টা করুন",
+  "nidSaveToVault": "ভল্টে একটি কপি রাখুন",
+  "nidSavedToVault": "আপনার ভল্টে রাখা হয়েছে।",
+  "nidFrontDocName": "জাতীয় পরিচয়পত্র (সামনে)",
+  "nidBackDocName": "জাতীয় পরিচয়পত্র (পেছনে)",
+  "nidPrivacy": "কার্ডের ছবি এই ফোনেই থাকে। আপনি ভল্টে না রাখলে এগুলো আপলোড বা সংরক্ষণ করা হয় না।",
+  "done": "শেষ",
+  "vaultTitle": "ডকুমেন্ট ভল্ট",
+  "vaultRowSubtitle": "আপনার জরুরি কাগজপত্র নিরাপদে রাখুন",
+  "vaultPoweredBy": "পরিচালনায়",
+  "vaultCompany": "TechnoNext Limited",
+  "vaultSecureTitle": "নিরাপদ ডকুমেন্ট সংরক্ষণ",
+  "vaultSecureBody": "প্রতিটি ডকুমেন্ট সংরক্ষণের আগে AES-256 দিয়ে এনক্রিপ্ট করা হয়। শুধু আপনি, আপনার নিজের অ্যাকাউন্ট থেকে, এটি খুলতে পারবেন।",
+  "vaultBadgeEncrypted": "AES-256 এনক্রিপ্টেড",
+  "vaultBadgePrivate": "শুধু আপনি",
+  "vaultYourDocuments": "আপনার ডকুমেন্ট",
+  "vaultEmptyTitle": "আপনার ভল্ট খালি",
+  "vaultEmptyBody": "আপনার NID, জন্ম নিবন্ধন, সনদপত্র ও অন্যান্য কাগজ যোগ করুন, যাতে সবসময় সাথে থাকে।",
+  "vaultAdd": "ডকুমেন্ট যোগ করুন",
+  "vaultFromCamera": "ছবি তুলুন",
+  "vaultFromGallery": "ছবি বেছে নিন",
+  "vaultFromFiles": "PDF বেছে নিন",
+  "vaultNameLabel": "ডকুমেন্টের নাম",
+  "vaultCategoryLabel": "ধরন",
+  "vaultCatNid": "জাতীয় পরিচয়পত্র",
+  "vaultCatBirth": "জন্ম নিবন্ধন",
+  "vaultCatEducation": "শিক্ষা",
+  "vaultCatMedical": "চিকিৎসা",
+  "vaultCatLand": "জমি ও সম্পত্তি",
+  "vaultCatOther": "অন্যান্য",
+  "vaultSave": "সংরক্ষণ করুন",
+  "vaultEncrypting": "এনক্রিপ্ট করে সংরক্ষণ করা হচ্ছে…",
+  "vaultSaved": "ডকুমেন্ট নিরাপদে সংরক্ষিত হয়েছে।",
+  "vaultRename": "নাম বদলান",
+  "vaultDelete": "মুছে ফেলুন",
+  "vaultDeleteTitle": "ডকুমেন্টটি মুছে ফেলবেন?",
+  "vaultDeleteBody": "এটি আপনার ভল্ট থেকে সরিয়ে ফেলা হবে। পরে আর ফেরত আনা যাবে না।",
+  "vaultDeleted": "ডকুমেন্ট মুছে ফেলা হয়েছে।",
+  "vaultTooLarge": "ফাইলটি অনেক বড়। সর্বোচ্চ {size} MB রাখা যায়।",
+  "@vaultTooLarge": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultUnsupported": "ভল্টে শুধু ছবি ও PDF ফাইল রাখা যায়।",
+  "vaultFailed": "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+  "vaultOpenFailed": "ডকুমেন্টটি খোলা যায়নি।",
+  "vaultOpening": "খোলা হচ্ছে…"
 }
